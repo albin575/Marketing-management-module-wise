@@ -1,0 +1,5503 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MG University Marketing Management Module 1 - Complete Study Notes in Malayalam">
+    <title>📚 MG University – Marketing Management (Module 1)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --accent-hover: #d97706;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --content-max: 860px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Noto Sans Malayalam', 'Inter', 'Manjari', 'Meera', 'Rachana', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.85;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background-color: #bfdbfe;
+            color: var(--primary-dark);
+        }
+
+        /* ===== HEADER ===== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: var(--content-max);
+            margin: 0 auto;
+            padding: 0.875rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .site-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .site-title:hover { color: var(--primary-light); }
+
+        .header-actions {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-menu {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 0.55rem 0.75rem;
+        }
+        .btn-menu:hover { background: var(--bg); border-color: var(--primary-light); }
+
+        .btn-instagram {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(220, 39, 67, 0.3);
+        }
+        .btn-instagram:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(220, 39, 67, 0.4);
+        }
+
+        /* ===== SIDEBAR DRAWER ===== */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 95;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .sidebar-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background: var(--surface);
+            z-index: 96;
+            transform: translateX(-100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar.open { transform: translateX(0); }
+
+        .sidebar-header {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-header h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .sidebar-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        .sidebar-close:hover { background: var(--bg); color: var(--text); }
+
+        .sidebar-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.75rem 0.5rem;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+        .toc-list li { margin-bottom: 0.15rem; }
+        .toc-list a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .toc-list a:hover {
+            background: #eff6ff;
+            color: var(--primary);
+        }
+        .toc-list a.active {
+            background: #dbeafe;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+        .toc-h2 { font-weight: 600; color: var(--text); }
+        .toc-h3 { padding-left: 1.1rem !important; font-size: 0.78rem !important; }
+
+        .sidebar-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+        .sidebar-footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        /* ===== MAIN CONTENT - CENTERED ===== */
+        .main-wrapper {
+            max-width: var(--content-max);
+            margin: 0 auto;
+            padding: 2rem 1.25rem 4rem;
+        }
+
+        .main-content {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 2.5rem 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        @media (max-width: 640px) {
+            .main-wrapper { padding: 1rem 0.75rem 3rem; }
+            .main-content { padding: 1.5rem 1.25rem; border-radius: var(--radius-sm); }
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h2.section-title {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 2.5rem;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 3px solid var(--primary);
+            scroll-margin-top: 80px;
+        }
+        h2.section-title:first-of-type { margin-top: 0; }
+
+        h3.subsection-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-left: 0.875rem;
+            border-left: 4px solid var(--accent);
+            scroll-margin-top: 80px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+            word-spacing: 0.02em;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border), transparent);
+            margin: 2rem 0;
+        }
+
+        /* ===== DEFINITION BOX ===== */
+        .definition-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 5px solid var(--primary);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow);
+        }
+        .definition-box p { margin-bottom: 0.6rem; }
+        .definition-box p:last-child { margin-bottom: 0; }
+        .definition-box strong { color: var(--primary-dark); }
+
+        /* ===== TABLES ===== */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+            background: var(--surface);
+            min-width: 500px;
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            padding: 0.8rem 1rem;
+            white-space: nowrap;
+        }
+        td {
+            padding: 0.7rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        tr:nth-child(even) { background: #f8fafc; }
+        tr:hover { background: #eff6ff; transition: background 0.15s ease; }
+
+        /* ===== LISTS ===== */
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+        li { margin-bottom: 0.4rem; }
+        ul li::marker { color: var(--primary); }
+        ol li::marker { color: var(--primary); font-weight: 600; }
+
+        /* ===== ASCII ART ===== */
+        pre.ascii-art {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 1.25rem;
+            border-radius: var(--radius-sm);
+            overflow-x: auto;
+            font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin: 1.5rem 0;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #334155;
+            -webkit-overflow-scrolling: touch;
+        }
+        pre.ascii-art::-webkit-scrollbar { height: 6px; }
+        pre.ascii-art::-webkit-scrollbar-track { background: #1e293b; border-radius: 3px; }
+        pre.ascii-art::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+        /* ===== INLINE ELEMENTS ===== */
+        strong { font-weight: 600; color: var(--primary-dark); }
+        code {
+            background: #f1f5f9;
+            color: #c2410c;
+            padding: 0.15rem 0.35rem;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 0.88em;
+            word-break: break-word;
+        }
+
+        /* ===== FLOATING FEEDBACK BUTTON ===== */
+        .fab-feedback {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.25rem;
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(220, 39, 67, 0.35);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .fab-feedback:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(220, 39, 67, 0.45);
+        }
+        .fab-feedback svg { width: 18px; height: 18px; fill: currentColor; }
+
+        @media (max-width: 480px) {
+            .fab-feedback span { display: none; }
+            .fab-feedback { padding: 0.8rem; border-radius: 50%; }
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            z-index: 99;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+        .back-to-top:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            border-top: 1px solid var(--border);
+            max-width: var(--content-max);
+            margin: 0 auto;
+        }
+        .site-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .site-footer a:hover { text-decoration: underline; }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* ===== PRINT ===== */
+        @media print {
+            .site-header, .sidebar, .sidebar-overlay, .fab-feedback, .back-to-top { display: none !important; }
+            .main-wrapper { padding: 0; max-width: 100%; }
+            .main-content { box-shadow: none; padding: 0; }
+            body { font-size: 11pt; line-height: 1.5; background: white; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-content">
+            <a href="#" class="site-title">📚 Marketing Management</a>
+            <div class="header-actions">
+                <button class="btn btn-menu" onclick="toggleSidebar()" aria-label="Open contents">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    Contents
+                </button>
+                <a href="https://www.instagram.com/albin___baby___?igsh=MTN4cXprb3A2dm8ybg==" target="_blank" rel="noopener noreferrer" class="btn btn-instagram">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    Feedback
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>📑 Contents</h3>
+            <button class="sidebar-close" onclick="toggleSidebar()" aria-label="Close">×</button>
+        </div>
+        <div class="sidebar-body">
+            <ul class="toc-list" id="toc"></ul>
+        </div>
+        <div class="sidebar-footer">
+            <a href="https://www.instagram.com/albin___baby___?igsh=MTN4cXprb3A2dm8ybg==" target="_blank" rel="noopener noreferrer">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                Instagram Feedback
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-wrapper">
+        <main class="main-content">
+            <h2 class="section-title" id="mg-university-marketing-management-module-1">📚 MG University – Marketing Management (Module 1)</h2>
+<p>മലയാളം പഠനനോട്ട്സ് (Complete Study Notes)</p>
+<hr>
+<h2 class="section-title" id="ഭഗ-11-marketing-management-introduction">📖 ഭാഗം 1.1: Marketing Management – Introduction</h2>
+<p>മാർക്കറ്റിംഗ് മാനേജ്മെന്റ് – പരിചയം</p>
+<hr>
+<h3 class="subsection-title" id="111-concept-of-marketing-മർകകററഗനറ-ആശയ">1.1.1 Concept of Marketing | മാർക്കറ്റിംഗിന്റെ ആശയം</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing എന്നാൽ, ഉപഭോക്താവിന്റെ ആവശ്യങ്ങളും ആഗ്രഹങ്ങളും തിരിച്ചറിഞ്ഞ്, അവ നിറവേറ്റുന്ന ഉൽപ്പന്നങ്ങളും സേവനങ്ങളും സൃഷ്ടിച്ച്, അവ ഉപഭോക്താവിനെത്തിച്ചേരുത്തുന്ന പ്രവർത്തനങ്ങളുടെ ഒരു കൂട്ടമാണ്.</p>
+</div>
+<ul>
+<li>ആശയം (Concept)</li>
+</ul>
+<p>മാർക്കറ്റിംഗ് എന്നത് വെറും വിൽപ്പനയല്ല. ഒരു ഉപഭോക്തൃ-കേന്ദ്രീകൃത (Customer-Centric) സമീപനമാണ്. ഇതിൽ:</p>
+<ul>
+<li>ഉപഭോക്താവിന്റെ ആവശ്യങ്ങൾ കണ്ടെത്തുന്നു</li>
+<li>അവ നിറവേറ്റുന്ന ഉൽപ്പന്നങ്ങൾ സൃഷ്ടിക്കുന്നു</li>
+<li>വിലയുറപ്പിക്കുന്നു (Pricing)</li>
+<li>വിതരണം ചെയ്യുന്നു (Distribution)</li>
+<li>ഉപഭോക്താവിനെ ബോധവാൻമാരാക്കുന്നു (Promotion)</li>
+</ul>
+<ul>
+<li>സവിശേഷതകൾ (Features)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ-കേന്ദ്രീകൃതം</td>
+<td>എല്ലാ തീരുമാനങ്ങളും ഉപഭോക്താവിനെ ലക്ഷ്യമിട്ട്</td>
+</tr>
+<tr>
+<td>സംയോജിത പ്രവർത്തനം</td>
+<td>വിൽപ്പന, പരസ്യം, വിതരണം എന്നിവ ഒരുമിച്ച്</td>
+</tr>
+<tr>
+<td>ലാഭ-ഉദ്ദേശ്യം</td>
+<td>ബിസിനസിന്റെ ലാഭം ഉറപ്പാക്കുന്നു</td>
+</tr>
+<tr>
+<td>ദീർഘകാല ബന്ധം</td>
+<td>ഉപഭോക്താവുമായി ദീർഘകാല ബന്ധം പുലർത്തുന്നു</td>
+</tr>
+<tr>
+<td>സാമൂഹിക പ്രക്രിയ</td>
+<td>സമൂഹത്തിന്റെ ആവശ്യങ്ങൾ നിറവേറ്റുന്നു</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ (Objectives)</li>
+</ul>
+<ol>
+<li>✅ ഉപഭോക്തൃ സന്തുഷ്ടി നേടുക</li>
+<li>✅ വിൽപ്പന വർദ്ധിപ്പിക്കുക</li>
+<li>✅ ലാഭം ഉറപ്പാക്കുക</li>
+<li>✅ വിപണി വിഹിതം (Market Share) വർദ്ധിപ്പിക്കുക</li>
+<li>✅ ബ്രാൻഡ് ഇമേജ് നിർമ്മിക്കുക</li>
+</ol>
+<ul>
+<li>പ്രാധാന്യം (Importance)</li>
+<li>🏢 ബിസിനസിന്: വിൽപ്പന വർദ്ധിപ്പിക്കുന്നു, ലാഭം കൂട്ടുന്നു</li>
+<li>👤 ഉപഭോക്താവിന്: ഏറ്റവും നല്ല ഉൽപ്പന്നങ്ങൾ ലഭ്യമാകുന്നു</li>
+<li>🌍 സമൂഹത്തിന്: തൊഴിലവസരങ്ങൾ സൃഷ്ടിക്കുന്നു, സാമ്പത്തിക വളർച്ച</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="112-marketing-vs-selling-മർകകററഗ-വൽപപനയ">1.1.2 Marketing vs Selling | മാർക്കറ്റിംഗും വിൽപ്പനയും</h3>
+<ul>
+<li>താരതമ്യ പട്ടിക (Comparison Table)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Marketing (മാർക്കറ്റിംഗ്)</th>
+<th>Selling (വിൽപ്പന)</th>
+</tr>
+<tr>
+<td>ആരംഭം</td>
+<td>ഉപഭോക്താവിന്റെ ആവശ്യത്തിൽ നിന്ന്</td>
+<td>ഫാക്ടറിയിൽ നിന്ന്</td>
+</tr>
+<tr>
+<td>ഉദ്ദേശ്യം</td>
+<td>ഉപഭോക്തൃ സന്തുഷ്ടി</td>
+<td>വിൽപ്പനയും ലാഭവും</td>
+</tr>
+<tr>
+<td>കാഴ്ചപ്പാട്</td>
+<td>&quot;എന്താണ് ഉപഭോക്താവിന് വേണ്ടത്?&quot;</td>
+<td>&quot;എങ്ങനെ ഉൽപ്പന്നം വിൽക്കാം?&quot;</td>
+</tr>
+<tr>
+<td>പരിധി</td>
+<td>ഉൽപ്പന്നം സൃഷ്ടിക്കൽ മുതൽ ഉപഭോക്തൃ സേവനം വരെ</td>
+<td>വിൽപ്പന പ്രക്രിയ മാത്രം</td>
+</tr>
+<tr>
+<td>കാലാവധി</td>
+<td>ദീർഘകാലം</td>
+<td>ഹ്രസ്വകാലം</td>
+</tr>
+<tr>
+<td>പ്രധാന ശ്രദ്ധ</td>
+<td>ആവശ്യം നിറവേറ്റൽ</td>
+<td>ഉൽപ്പന്നം വിൽക്കൽ</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>Apple-ന്റെ ഉപഭോക്തൃ ഗവേഷണം</td>
+<td>കടയിൽ നിന്ന് ഫോൺ വിൽക്കൽ</td>
+</tr>
+</table></div>
+<ul>
+<li>Flowchart: Marketing vs Selling</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────┐
+│                    MARKETING PROCESS                      │
+├─────────────────────────────────────────────────────────┤
+│  1. Market Research → 2. Product Design → 3. Pricing   │
+│         ↓                                               │
+│  4. Distribution → 5. Promotion → 6. After-Sales Service│
+│         ↓                                               │
+│     🎯 CUSTOMER SATISFACTION (ദീർഘകാലം)                │
+└─────────────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│                    SELLING PROCESS                        │
+├─────────────────────────────────────────────────────────┤
+│  1. Product Available → 2. Find Buyer → 3. Persuade    │
+│         ↓                                               │
+│     💰 SALES (ഹ്രസ്വകാലം)                               │
+└─────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<h3 class="subsection-title" id="113-marketing-management-മർകകററഗ-മനജമനറ">1.1.3 Marketing Management | മാർക്കറ്റിംഗ് മാനേജ്മെന്റ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing Management എന്നാൽ, ഒരു സംഘടനയുടെ മാർക്കറ്റിംഗ് പ്രവർത്തനങ്ങൾ ആസൂത്രണം ചെയ്ത്, സംഘടിപ്പിച്ച്, നയിച്ച്, നിയന്ത്രിച്ച്, ഉപഭോക്തൃ ആവശ്യങ്ങൾ നിറവേറ്റുകയും ലാഭം നേടുകയും ചെയ്യുന്ന പ്രക്രിയയാണ്.</p>
+</div>
+<ul>
+<li>ആശയം</li>
+</ul>
+<p>Philip Kotler അനുസരിച്ച്:</p>
+<div class="definition-box">
+<p>&quot;Marketing Management is the analysis, planning, implementation, and control of programs designed to create, build, and maintain beneficial exchanges with target buyers for the purpose of achieving organizational objectives.&quot;</p>
+</div>
+<div class="table-wrapper"><table>
+<tr>
+<th>📋 Functions of Marketing</th>
+<th>മാർക്കറ്റിംഗിന്റെ പ്രവർത്തനങ്ങൾ</th>
+</tr>
+</table></div>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌────────────────────────────────────────────────────────────┐
+│              FUNCTIONS OF MARKETING                        │
+│          (മാർക്കറ്റിംഗിന്റെ പ്രവർത്തനങ്ങൾ)                  │
+├────────────────────────────────────────────────────────────┤
+│                                                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐       │
+│  │  Gathering  │  │  Standard-  │  │  Buying &amp;   │       │
+│  │  Market     │  │  ization &amp;  │  │  Assembling │       │
+│  │  Information│  │  Grading    │  │             │       │
+│  └─────────────┘  └─────────────┘  └─────────────┘       │
+│                                                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐       │
+│  │  Transport  │  │  Storage    │  │  Financing  │       │
+│  │             │  │  (Ware-     │  │             │       │
+│  │             │  │  housing)   │  │             │       │
+│  └─────────────┘  └─────────────┘  └─────────────┘       │
+│                                                            │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐       │
+│  │  Risk       │  │  Market     │  │  Sales      │       │
+│  │  Bearing    │  │  Planning   │  │  Promotion  │       │
+│  └─────────────┘  └─────────────┘  └─────────────┘       │
+│                                                            │
+└────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>വിശദീകരണം</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>പ്രവർത്തനം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>1. Market Information</td>
+<td>വിപണിയിലെ വിവരങ്ങൾ ശേഖരിക്കൽ</td>
+<td>ഫ്ലിപ്പ്കാർട്ട് ഉപഭോക്തൃ ഡാറ്റ വിശകലനം</td>
+</tr>
+<tr>
+<td>2. Standardization</td>
+<td>ഉൽപ്പന്നങ്ങളുടെ ഗുണനിലവാരം ക്രമീകരിക്കൽ</td>
+<td>ISI മാർക്ക്, AGMARK</td>
+</tr>
+<tr>
+<td>3. Buying &amp; Assembling</td>
+<td>അസംസ്കൃത വസ്തുക്കൾ വാങ്ങി സംയോജിപ്പിക്കൽ</td>
+<td>മാരുതി കാർ നിർമ്മാണം</td>
+</tr>
+<tr>
+<td>4. Transport</td>
+<td>ഉൽപ്പന്നങ്ങൾ സ്ഥലം മാറ്റൽ</td>
+<td>Amazon-ന്റെ ലോജിസ്റ്റിക്സ്</td>
+</tr>
+<tr>
+<td>5. Storage</td>
+<td>ഉൽപ്പന്നങ്ങൾ സംഭരിക്കൽ</td>
+<td>Godrej വെയർഹൗസ്</td>
+</tr>
+<tr>
+<td>6. Financing</td>
+<td>മാർക്കറ്റിംഗിന് ധനസഹായം</td>
+<td>ബാങ്ക് വായ്പകൾ</td>
+</tr>
+<tr>
+<td>7. Risk Bearing</td>
+<td>വിപണി അപകടങ്ങൾ സഹിക്കൽ</td>
+<td>ക്രോപ് ഇൻഷുറൻസ്</td>
+</tr>
+<tr>
+<td>8. Market Planning</td>
+<td>മാർക്കറ്റിംഗ് പദ്ധതി തയ്യാറാക്കൽ</td>
+<td>HUL-ന്റെ വാർഷിക പ്ലാൻ</td>
+</tr>
+<tr>
+<td>9. Sales Promotion</td>
+<td>വിൽപ്പന പ്രോത്സാഹനം</td>
+<td>Big Billion Days Sale</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="114-importance-of-marketing-മർകകററഗനറ-പരധനയ">1.1.4 Importance of Marketing | മാർക്കറ്റിംഗിന്റെ പ്രാധാന്യം</h3>
+<ul>
+<li>പ്രാധാന്യം</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തലം</th>
+<th>പ്രാധാന്യം</th>
+</tr>
+<tr>
+<td>ബിസിനസിന്</td>
+<td>വിൽപ്പന വർദ്ധിപ്പിക്കുന്നു, ലാഭം ഉറപ്പാക്കുന്നു, വിപണി വിഹിതം കൂട്ടുന്നു</td>
+</tr>
+<tr>
+<td>ഉപഭോക്താവിന്</td>
+<td>ഏറ്റവും നല്ല ഉൽപ്പന്നങ്ങൾ, വ്യത്യസ്ത ബ്രാൻഡുകൾ, മത്സരം മൂലം കുറഞ്ഞ വില</td>
+</tr>
+<tr>
+<td>സമൂഹത്തിന്</td>
+<td>തൊഴിലവസരങ്ങൾ, സാമ്പത്തിക വളർച്ച, ജീവിതനിലവാരം ഉയരുന്നു</td>
+</tr>
+<tr>
+<td>ദേശീയ സമ്പദ്ഘടനയ്ക്ക്</td>
+<td>രാജ്യത്തിന്റെ GDP വർദ്ധന, വിദേശനാണ്യ നേട്ടം (Export)</td>
+</tr>
+</table></div>
+<ul>
+<li>ഉദാഹരണം: Amul</li>
+<li>Amul-ന്റെ &quot;White Revolution&quot; മാർക്കറ്റിംഗ് മികവിന്റെ ഉത്തമ ഉദാഹരണമാണ്</li>
+<li>കർഷകരുടെ പാലിന് നല്ല വില കിട്ടാനും ഉപഭോക്താവിന് നല്ല ഉൽപ്പന്നവും നൽകി</li>
+<li>&quot;Amul - The Taste of India&quot; എന്ന ടാഗ്ലൈൻ ബ്രാൻഡിംഗിന്റെ മികവ്</li>
+</ul>
+<hr>
+<h2 class="section-title" id="ഭഗ-12-marketing-environment">📖 ഭാഗം 1.2: Marketing Environment</h2>
+<p>മാർക്കറ്റിംഗ് പരിസ്ഥിതി</p>
+<h3 class="subsection-title" id="121-marketing-environment-introduction">1.2.1 Marketing Environment – Introduction</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing Environment എന്നാൽ, ഒരു ബിസിനസിന്റെ മാർക്കറ്റിംഗ് പ്രവർത്തനങ്ങളെ സ്വാധീനിക്കുന്ന എല്ലാ അന്തരീക്ഷ ഘടകങ്ങളുടെയും സമാഹാരമാണ്. ഇത് Micro Environment (സൂക്ഷ്മ പരിസ്ഥിതി) എന്നും Macro Environment (സമഗ്ര പരിസ്ഥിതി) എന്നും രണ്ടായി തിരിക്കാം.</p>
+</div>
+<hr>
+<h3 class="subsection-title" id="122-micro-environment-of-marketing">1.2.2 Micro Environment of Marketing</h3>
+<p>മാർക്കറ്റിംഗിന്റെ സൂക്ഷ്മ പരിസ്ഥിതി</p>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              MICRO ENVIRONMENT                              │
+│         (സൂക്ഷ്മ പരിസ്ഥിതി)                                 │
+│                                                             │
+│                    ┌─────────────┐                          │
+│                    │  COMPANY    │                          │
+│                    │  (കമ്പനി)   │                          │
+│                    └──────┬──────┘                          │
+│                           │                                 │
+│    ┌────────────┬─────────┼─────────┬────────────┐         │
+│    │            │         │         │            │         │
+│    ▼            ▼         ▼         ▼            ▼         │
+│ ┌──────┐   ┌──────┐  ┌──────┐  ┌──────┐   ┌──────┐       │
+│ │SUPPLIERS│ │MARKET│  │COMPET│  │CUSTOM│   │INTER-│       │
+│ │(വിതരണ-  │ │INTER-│  │ITORS │  │ ERS  │   │MEDIA- │       │
+│ │ കാർ)   │ │MEDI- │  │(മത്സര│  │(ഉപഭോ-│   │RIES   │       │
+│ │         │ │ARIES │  │ കാർ) │  │ക്താവ്)│   │(ഇടനില │       │
+│ │         │ │(ഇടനില│  │      │  │      │   │ കാർ)  │       │
+│ │         │ │ കാർ) │  │      │  │      │   │      │       │
+│ └──────┘   └──────┘  └──────┘  └──────┘   └──────┘       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ഓരോ ഘടകവും വിശദമായി</li>
+</ul>
+<p>1️⃣ Company (കമ്പനി)</p>
+<ul>
+<li>കമ്പനിയുടെ തന്നെ വിവിധ വകുപ്പുകൾ (Finance, HR, Production, R&amp;D)</li>
+<li>എല്ലാ വകുപ്പുകളും ഒരുമിച്ച് പ്രവർത്തിക്കണം</li>
+<li>ഉദാഹരണം: Tata-യിൽ ഓരോ വകുപ്പും മാർക്കറ്റിംഗിനെ സഹായിക്കുന്നു</li>
+</ul>
+<p>2️⃣ Suppliers (വിതരണക്കാർ)</p>
+<ul>
+<li>അസംസ്കൃത വസ്തുക്കൾ, യന്ത്രങ്ങൾ, ഊർജ്ജം എന്നിവ നൽകുന്നവർ</li>
+<li>ഉദാഹരണം: Maruti Suzuki-ന്റെ പാർട്ട്സ് വിതരണക്കാർ</li>
+</ul>
+<p>3️⃣ Marketing Intermediaries (മാർക്കറ്റിംഗ് ഇടനിലക്കാർ)</p>
+<div class="table-wrapper"><table>
+<tr>
+<th>തരം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Resellers</td>
+<td>വിതരണക്കാർ, റീട്ടെയിലർമാർ</td>
+<td>Reliance Retail, Big Bazaar</td>
+</tr>
+<tr>
+<td>Physical Distribution</td>
+<td>ഗോഡൗൺ, ട്രാൻസ്പോർട്ടേഷൻ</td>
+<td>Blue Dart, Delhivery</td>
+</tr>
+<tr>
+<td>Marketing Services</td>
+<td>പരസ്യ ഏജൻസികൾ, മാർക്കറ്റ് ഗവേഷണം</td>
+<td>Ogilvy, Nielsen</td>
+</tr>
+<tr>
+<td>Financial Intermediaries</td>
+<td>ബാങ്കുകൾ, ഇൻഷുറൻസ്</td>
+<td>SBI, LIC</td>
+</tr>
+</table></div>
+<p>4️⃣ Competitors (മത്സരക്കാർ)</p>
+<ul>
+<li>Brand Competitors: ഒരേ തരം ഉൽപ്പന്നം (Coca-Cola vs Pepsi)</li>
+<li>Product Competitors: ഒരേ ആവശ്യം നിറവേറ്റുന്നവർ (Bus vs Train)</li>
+<li>Generic Competitors: പണം മറ്റൊന്നിന് ചെലവാക്കുന്നവർ (Movie vs Restaurant)</li>
+</ul>
+<p>5️⃣ Customers (ഉപഭോക്താക്കൾ)</p>
+<div class="table-wrapper"><table>
+<tr>
+<th>തരം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Consumer Markets</td>
+<td>വ്യക്തിഗത ഉപഭോക്താക്കൾ</td>
+</tr>
+<tr>
+<td>Business Markets</td>
+<td>മറ്റ് ബിസിനസുകൾക്ക് വിൽക്കൽ</td>
+</tr>
+<tr>
+<td>Reseller Markets</td>
+<td>റീട്ടെയിലർമാർ, വിതരണക്കാർ</td>
+</tr>
+<tr>
+<td>Government Markets</td>
+<td>സർക്കാർ വകുപ്പുകൾക്ക് വിൽക്കൽ</td>
+</tr>
+<tr>
+<td>International Markets</td>
+<td>വിദേശ വിപണികൾ</td>
+</tr>
+</table></div>
+<p>6️⃣ Public (പൊതുജനം)</p>
+<ul>
+<li>മാധ്യമങ്ങൾ, സർക്കാർ, നിക്ഷേപകർ, സാമൂഹിക സംഘടനകൾ</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="123-macro-environment-of-marketing">1.2.3 Macro Environment of Marketing</h3>
+<p>മാർക്കറ്റിംഗിന്റെ സമഗ്ര പരിസ്ഥിതി</p>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              MACRO ENVIRONMENT (PESTEL)                     │
+│         (സമഗ്ര പരിസ്ഥിതി)                                   │
+│                                                             │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐       │
+│  │    P    │  │    E    │  │    S    │  │    T    │       │
+│  │ Political│  │Economic │  │ Social  │  │Technolo-│       │
+│  │(രാഷ്ട്രീയ│  │(സാമ്പത്തിക│  │(സാമൂഹിക │  │  gical  │       │
+│  │         │  │         │  │         │  │(സാങ്കേതിക│       │
+│  └─────────┘  └─────────┘  └─────────┘  └─────────┘       │
+│                                                             │
+│  ┌─────────┐  ┌─────────┐                                  │
+│  │    E    │  │    L    │                                  │
+│  │Environ- │  │  Legal  │                                  │
+│  │ mental  │  │(നിയമപരം)│                                  │
+│  │(പരിസ്ഥിതി│  │         │                                  │
+│  └─────────┘  └─────────┘                                  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>PESTEL Analysis വിശദീകരണം</li>
+</ul>
+<ul>
+<li>P – Political Factors (രാഷ്ട്രീയ ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>സർക്കാർ നയങ്ങൾ</td>
+<td>ബിസിനസ് തീരുമാനങ്ങൾ</td>
+<td>GST നയം</td>
+</tr>
+<tr>
+<td>രാഷ്ട്രീയ സ്ഥിരത</td>
+<td>നിക്ഷേപം</td>
+<td>കേരളത്തിൽ നിക്ഷേപങ്ങൾ</td>
+</tr>
+<tr>
+<td>കരാർ നിയമങ്ങൾ</td>
+<td>വ്യാപാര ബന്ധങ്ങൾ</td>
+<td>FDI നയം</td>
+</tr>
+<tr>
+<td>നികുതി നയം</td>
+<td>വില നിർണ്ണയം</td>
+<td>കോർപ്പറേറ്റ് നികുതി കുറച്ചു</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം: GST വരവ് മൂലം Amazon, Flipkart-ന്റെ വിൽപ്പന രീതികൾ മാറി</p>
+<hr>
+<ul>
+<li>E – Economic Factors (സാമ്പത്തിക ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>GDP വളർച്ച</td>
+<td>വിപണി വ്യാപ്തി</td>
+<td>ഇന്ത്യയുടെ GDP വളർച്ച</td>
+</tr>
+<tr>
+<td>വ്യക്തിഗത വരുമാനം</td>
+<td>വാങ്ങൽ ശേഷി</td>
+<td>മധ്യവർഗ്ഗ വരുമാന വർദ്ധന</td>
+</tr>
+<tr>
+<td>വിലക്കയറ്റം</td>
+<td>ഉൽപ്പന്ന വില</td>
+<td>പെട്രോൾ വിലവർദ്ധന</td>
+</tr>
+<tr>
+<td>തൊഴിലില്ലായ്മ</td>
+<td>വാങ്ങൽ ശേഷി</td>
+<td>തൊഴിലില്ലായ്മ കുറഞ്ഞാൽ വിൽപ്പന കൂടും</td>
+</tr>
+<tr>
+<td>വ്യാജവിനിമയ നിരക്ക്</td>
+<td>ഇറക്കുമതി/കയറ്റുമതി</td>
+<td>ഡോളർ നിരക്ക് മാറ്റം</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം: കോവിഡ് കാലത്ത് സാമ്പത്തിക മാന്ദ്യം മൂലം ഓട്ടോമൊബൈൽ വിൽപ്പന കുറഞ്ഞു</p>
+<hr>
+<ul>
+<li>S – Social/Cultural Factors (സാമൂഹിക ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>ജനസംഖ്യ</td>
+<td>വിപണി വ്യാപ്തി</td>
+<td>ഇന്ത്യയിലെ യുവജനങ്ങൾ</td>
+</tr>
+<tr>
+<td>വയസ്സ്/ലിംഗ അനുപാതം</td>
+<td>ഉൽപ്പന്ന തിരഞ്ഞെടുപ്പ്</td>
+<td>സ്ത്രീകൾക്കായുള്ള ഉൽപ്പന്നങ്ങൾ</td>
+</tr>
+<tr>
+<td>വ образование</td>
+<td>ബോധം</td>
+<td>വിദ്യാസമ്പന്നർ premium ഉൽപ്പന്നങ്ങൾ</td>
+</tr>
+<tr>
+<td>ജീവിതശൈലി</td>
+<td>ആവശ്യങ്ങൾ</td>
+<td>ഫിറ്റ്നസ് കൾച്ചർ → Gym memberships</td>
+</tr>
+<tr>
+<td>സംസ്കാരം</td>
+<td>മാർക്കറ്റിംഗ് രീതികൾ</td>
+<td>Onam, Diwali offers</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം:</p>
+<ul>
+<li>Zomato/Swiggy: യുവജനങ്ങളുടെ &quot;ഫുഡ് കൾച്ചർ&quot; മാറ്റം ഉപയോഗിച്ച്</li>
+<li>Dabur Chyawanprash: ആയുർവേദ താൽപ്പര്യം ഉപയോഗിച്ച്</li>
+</ul>
+<hr>
+<ul>
+<li>T – Technological Factors (സാങ്കേതിക ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>ഡിജിറ്റൽ വിപ്ലവം</td>
+<td>ഓൺലൈൻ വിൽപ്പന</td>
+<td>E-commerce boom</td>
+</tr>
+<tr>
+<td>AI/ML</td>
+<td>വ്യക്തിഗത മാർക്കറ്റിംഗ്</td>
+<td>Amazon-ന്റെ Recommendation</td>
+</tr>
+<tr>
+<td>മൊബൈൽ ഇന്റർനെറ്റ്</td>
+<td>M-commerce</td>
+<td>UPI പേയ്മെന്റുകൾ</td>
+</tr>
+<tr>
+<td>Social Media</td>
+<td>പരസ്യം</td>
+<td>Instagram Marketing</td>
+</tr>
+<tr>
+<td>Big Data</td>
+<td>ഉപഭോക്തൃ വിശകലനം</td>
+<td>Netflix-ന്റെ Content Strategy</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം:</p>
+<ul>
+<li>Jio 4G വരവ് മൂലം ഡിജിറ്റൽ മാർക്കറ്റിംഗ് വിപ്ലവം</li>
+<li>Flipkart AI ഉപയോഗിച്ച് വ്യക്തിഗത ഷോപ്പിംഗ് അനുഭവം</li>
+</ul>
+<hr>
+<ul>
+<li>E – Environmental Factors (പരിസ്ഥിതി ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>കാലാവസ്ഥ</td>
+<td>ഉൽപ്പന്ന ആവശ്യം</td>
+<td>AC വിൽപ്പന കാലാവസ്ഥയനുസരിച്ച്</td>
+</tr>
+<tr>
+<td>പരിസ്ഥിതി ബോധം</td>
+<td>Green Marketing</td>
+<td>Eco-friendly products</td>
+</tr>
+<tr>
+<td>പ്രകൃതി വിഭവങ്ങൾ</td>
+<td>അസംസ്കൃത വസ്തുക്കൾ</td>
+<td>ജലക്ഷാമം → ബോട്ടിൽഡ് വാട്ടർ</td>
+</tr>
+<tr>
+<td>മലിനീകരണ നിയമങ്ങൾ</td>
+<td>ഉൽപ്പന്ന നിർമ്മാണം</td>
+<td>പ്ലാസ്റ്റിക് നിരോധനം</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം:</p>
+<ul>
+<li>Tata Motors Electric Vehicles (Nexon EV)</li>
+<li>ITC Paperkraft (recycled paper products)</li>
+</ul>
+<hr>
+<ul>
+<li>L – Legal Factors (നിയമപര ഘടകങ്ങൾ)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ സംരക്ഷണ നിയമം</td>
+<td>ഉൽപ്പന്ന ഗുണനിലവാരം</td>
+<td>Consumer Protection Act, 2019</td>
+</tr>
+<tr>
+<td>പ്രതിസ്പർദ്ധാ നിയമം</td>
+<td>മാർക്കറ്റിംഗ് രീതികൾ</td>
+<td>CCI (Competition Commission of India)</td>
+</tr>
+<tr>
+<td>പേറ്റന്റ്/ട്രേഡ്മാർക്ക്</td>
+<td>ബ്രാൻഡ് സംരക്ഷണം</td>
+<td>Trademark Act</td>
+</tr>
+<tr>
+<td>ഭക്ഷ്യ സുരക്ഷ നിയമം</td>
+<td>ഭക്ഷ്യ ഉൽപ്പന്നങ്ങൾ</td>
+<td>FSSAI നിയമങ്ങൾ</td>
+</tr>
+<tr>
+<td>യഥാർത്ഥ പരസ്യ നിയമം</td>
+<td>പരസ്യങ്ങൾ</td>
+<td>ASCI Guidelines</td>
+</tr>
+</table></div>
+<p>ഉദാഹരണം:</p>
+<ul>
+<li>Maggi FSSAI നിരോധനം → പുതിയ നിയമങ്ങൾ പാലിച്ച് തിരിച്ചെത്തി</li>
+<li>Patanjali പരസ്യ നിയമങ്ങൾ ലംഘിച്ചതിന് ശിക്ഷ</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="124-impact-of-marketing-environment-on-business-de">1.2.4 Impact of Marketing Environment on Business Decisions</h3>
+<p>മാർക്കറ്റിംഗ് പരിസ്ഥിതിയുടെ ബിസിനസ് തീരുമാനങ്ങളിലെ സ്വാധീനം</p>
+<ul>
+<li>താരതമ്യ പട്ടിക</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തീരുമാനം</th>
+<th>Micro Environment സ്വാധീനം</th>
+<th>Macro Environment സ്വാധീനം</th>
+</tr>
+<tr>
+<td>ഉൽപ്പന്ന വികസനം</td>
+<td>ഉപഭോക്തൃ ആവശ്യം, മത്സരം</td>
+<td>സാങ്കേതിക വികസനം, സാമൂഹിക മാറ്റം</td>
+</tr>
+<tr>
+<td>വില നിർണ്ണയം</td>
+<td>വിതരണച്ചെലവ്, മത്സര വില</td>
+<td>വിലക്കയറ്റം, നികുതി, വരുമാനം</td>
+</tr>
+<tr>
+<td>വിതരണം</td>
+<td>ഇടനിലക്കാർ, ഗോഡൗൺ</td>
+<td>അടിസ്ഥാന സൗകര്യം, നിയമം</td>
+</tr>
+<tr>
+<td>പ്രോമോഷൻ</td>
+<td>മാധ്യമങ്ങൾ, മത്സര പരസ്യം</td>
+<td>സാമൂഹിക മാധ്യമം, സാംസ്കാരിക മൂല്യങ്ങൾ</td>
+</tr>
+</table></div>
+<ul>
+<li>Flowchart: Environment → Business Decision</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│           ENVIRONMENTAL ANALYSIS                            │
+│                                                             │
+│  ┌─────────────┐      ┌─────────────┐                      │
+│  │   MICRO     │      │   MACRO     │                      │
+│  │ Environment │      │ Environment │                      │
+│  │  (Direct)   │      │  (Indirect) │                      │
+│  └──────┬──────┘      └──────┬──────┘                      │
+│         │                    │                              │
+│         └────────┬───────────┘                              │
+│                  ▼                                          │
+│         ┌─────────────┐                                     │
+│         │  SWOT       │                                     │
+│         │  ANALYSIS   │                                     │
+│         └──────┬──────┘                                     │
+│                ▼                                            │
+│    ┌─────────────────────────┐                              │
+│    │  BUSINESS DECISIONS     │                              │
+│    │  • Product Development  │                              │
+│    │  • Pricing Strategy     │                              │
+│    │  • Distribution Channel │                              │
+│    │  • Promotion Mix        │                              │
+│    └─────────────────────────┘                              │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<h2 class="section-title" id="ഭഗ-13-developments-in-marketing">📖 ഭാഗം 1.3: Developments in Marketing</h2>
+<p>മാർക്കറ്റിംഗിലെ വികസനങ്ങൾ</p>
+<ul>
+<li>Marketing Evolution Summary Chart</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────────┐
+│           MARKETING EVOLUTION TIMELINE                          │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  Marketing 1.0    Marketing 2.0    Marketing 3.0                │
+│  (1950-1970)      (1970-2000)      (2000-2010)                  │
+│       │               │                │                        │
+│       ▼               ▼                ▼                        │
+│  ┌─────────┐    ┌─────────┐     ┌─────────┐                   │
+│  │ PRODUCT │    │CONSUMER │     │ VALUES  │                   │
+│  │ CENTRIC │    │ CENTRIC│     │ CENTRIC │                   │
+│  │         │    │         │     │         │                   │
+│  │ &quot;We make│    │&quot;We meet │     │&quot;We make │                   │
+│  │  it&quot;    │    │  needs&quot; │     │  world  │                   │
+│  │         │    │         │     │ better&quot; │                   │
+│  └─────────┘    └─────────┘     └─────────┘                   │
+│       │               │                │                        │
+│       ▼               ▼                ▼                        │
+│  Marketing 4.0    Marketing 5.0                                 │
+│  (2010-2020)      (2020-Present)                                │
+│  ┌─────────┐    ┌─────────┐                                     │
+│  │ DIGITAL │    │  TECH   │                                     │
+│  │ CENTRIC │    │HUMANITY │                                     │
+│  │         │    │ CENTRIC │                                     │
+│  │&quot;We are  │    │&quot;We use  │                                     │
+│  │ online&quot; │    │  tech   │                                     │
+│  │         │    │for good&quot;│                                     │
+│  └─────────┘    └─────────┘                                     │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<h3 class="subsection-title" id="131-marketing-10-മർകകററഗ-10">1.3.1 Marketing 1.0 | മാർക്കറ്റിംഗ് 1.0</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing 1.0 എന്നത് ഉൽപ്പന്ന-കേന്ദ്രീകൃത (Product-Centric) മാർക്കറ്റിംഗാണ്. ഇവിടെ കമ്പനികൾ &quot;ഉൽപ്പന്നം നിർമ്മിക്കുന്നു, അത് വിൽക്കുന്നു&quot; എന്ന രീതിയിലാണ് പ്രവർത്തിക്കുന്നത്.</p>
+</div>
+<ul>
+<li>പ്രധാന സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ഉൽപ്പന്ന-കേന്ദ്രീകൃതം</td>
+<td>നല്ല ഉൽപ്പന്നം നിർമ്മിച്ചാൽ വിൽപ്പന സ്വയം ഉണ്ടാകും</td>
+</tr>
+<tr>
+<td>മാസ് പ്രൊഡക്ഷൻ</td>
+<td>വലിയ അളവിൽ ഉൽപ്പന്നങ്ങൾ നിർമ്മിക്കുന്നു</td>
+</tr>
+<tr>
+<td>വിൽപ്പന ശ്രദ്ധ</td>
+<td>ഉൽപ്പന്നം വിൽക്കുക എന്നതാണ് ലക്ഷ്യം</td>
+</tr>
+<tr>
+<td>ഒറ്റ-വശീകരണം</td>
+<td>കമ്പനി → ഉപഭോക്താവ് (One-way)</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+<li>✅ വലിയ അളവിൽ ഉൽപ്പന്നങ്ങൾ നിർമ്മിക്കുക</li>
+<li>✅ ഉൽപ്പാദനച്ചെലവ് കുറയ്ക്കുക</li>
+<li>✅ വിപുലമായ വിതരണം</li>
+</ul>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>ചെലവ് കുറവ്</li>
+<li>വലിയ അളവിൽ ഉൽപ്പന്നങ്ങൾ ലഭ്യം</li>
+<li>സ്ഥിരതയുള്ള ഗുണനിലവാരം</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>ഉപഭോക്തൃ ആവശ്യങ്ങൾ അവഗണിക്കുന്നു</li>
+<li>മത്സരത്തിൽ പിന്നിലാകാം</li>
+<li>ബ്രാൻഡ് ലോയൽറ്റി കുറവ്</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Ford Model T</li>
+</ul>
+<div class="definition-box">
+<p>Henry Ford: &quot;Any customer can have a car painted any colour that he wants so long as it is black.&quot;</p>
+</div>
+<ul>
+<li>ഒരേ നിറം, ഒരേ മോഡൽ – വലിയ അളവിൽ, കുറഞ്ഞ വിലയിൽ</li>
+</ul>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Marketing 1.0 = Industrial Age (വ്യവസായ യുഗം)</li>
+<li>⭐ USP: Mass Production, Low Cost</li>
+<li>⭐ കാലഘട്ടം: 1950-1970</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="132-marketing-20-മർകകററഗ-20">1.3.2 Marketing 2.0 | മാർക്കറ്റിംഗ് 2.0</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing 2.0 എന്നത് ഉപഭോക്തൃ-കേന്ദ്രീകൃത (Consumer-Centric) മാർക്കറ്റിംഗാണ്. ഇവിടെ &quot;ഉപഭോക്താവിന്റെ ആവശ്യങ്ങൾ മനസ്സിലാക്കി, അവ നിറവേറ്റുക&quot; എന്നതാണ് ലക്ഷ്യം.</p>
+</div>
+<ul>
+<li>പ്രധാന സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ-കേന്ദ്രീകൃതം</td>
+<td>ഉപഭോക്താവിന്റെ ആവശ്യങ്ങൾ അറിയുക</td>
+</tr>
+<tr>
+<td>സെഗ്മെന്റേഷൻ</td>
+<td>വിപണി ചെറിയ വിഭാഗങ്ങളായി തിരിക്കുന്നു</td>
+</tr>
+<tr>
+<td>ടാർഗറ്റിംഗ്</td>
+<td>പ്രത്യേക വിഭാഗത്തിന് ഉൽപ്പന്നം</td>
+</tr>
+<tr>
+<td>പൊസിഷനിംഗ്</td>
+<td>മനസ്സിൽ പ്രത്യേക സ്ഥാനം നേടുക</td>
+</tr>
+<tr>
+<td>ടൂ-വേ കമ്യൂണിക്കേഷൻ</td>
+<td>ഉപഭോക്താവുമായി സംവാദം</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+<li>✅ ഉപഭോക്തൃ സന്തുഷ്ടി</li>
+<li>✅ ബ്രാൻഡ് ലോയൽറ്റി</li>
+<li>✅ വ്യത്യസ്തീകരണം (Differentiation)</li>
+</ul>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>ഉപഭോക്താവിന് അനുയോജ്യമായ ഉൽപ്പന്നങ്ങൾ</li>
+<li>മികച്ച ബ്രാൻഡ് ബന്ധം</li>
+<li>ഉയർന്ന വിൽപ്പന</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>ചെലവ് കൂടുതൽ</li>
+<li>വിപണി വിഭജനം сложнее</li>
+<li>മത്സരം കൂടുതൽ</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Nike</li>
+<li>&quot;Just Do It&quot; – ഉപഭോക്താവിന്റെ ആത്മവിശ്വാസത്തെ ലക്ഷ്യമിട്ട്</li>
+<li>വ്യത്യസ്ത കായിക വിഭാഗങ്ങൾക്ക് വ്യത്യസ്ത ഉൽപ്പന്നങ്ങൾ</li>
+</ul>
+<ul>
+<li>Marketing 1.0 vs 2.0</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Marketing 1.0</th>
+<th>Marketing 2.0</th>
+</tr>
+<tr>
+<td>കേന്ദ്രബിന്ദു</td>
+<td>ഉൽപ്പന്നം</td>
+<td>ഉപഭോക്താവ്</td>
+</tr>
+<tr>
+<td>മാർക്കറ്റിംഗ്</td>
+<td>One-way</td>
+<td>Two-way</td>
+</tr>
+<tr>
+<td>ഉദ്ദേശ്യം</td>
+<td>വിൽപ്പന</td>
+<td>സന്തുഷ്ടി</td>
+</tr>
+<tr>
+<td>കമ്യൂണിക്കേഷൻ</td>
+<td>പരസ്യം</td>
+<td>സംവാദം</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>Ford</td>
+<td>Nike</td>
+</tr>
+</table></div>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Marketing 2.0 = Information Age (വിവര യുഗം)</li>
+<li>⭐ USP: Segmentation, Targeting, Positioning (STP)</li>
+<li>⭐ കാലഘട്ടം: 1970-2000</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="133-marketing-30-മർകകററഗ-30">1.3.3 Marketing 3.0 | മാർക്കറ്റിംഗ് 3.0</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing 3.0 എന്നത് മൂല്യ-കേന്ദ്രീകൃത (Value-Centric) മാർക്കറ്റിംഗാണ്. ഇവിടെ &quot;ഉപഭോക്താവ് മാത്രമല്ല, മനുഷ്യൻ&quot; എന്ന കാഴ്ചപ്പാടാണ്. സാമൂഹിക, പരിസ്ഥിതി, മാനുഷിക മൂല്യങ്ങൾ പ്രധാനമാണ്.</p>
+</div>
+<ul>
+<li>പ്രധാന സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>മൂല്യ-കേന്ദ്രീകൃതം</td>
+<td>സാമൂഹിക ഉത്തരവാദിത്തം</td>
+</tr>
+<tr>
+<td>ഉപഭോക്താവ് = മനുഷ്യൻ</td>
+<td>വെറും വാങ്ങുന്നവൻ അല്ല, വ്യക്തി</td>
+</tr>
+<tr>
+<td>സഹകരണം</td>
+<td>കമ്പനി + ഉപഭോക്താവ് + സമൂഹം</td>
+</tr>
+<tr>
+<td>ഉദ്ദേശ്യ-ആധാരിതം</td>
+<td>ലാഭത്തിനപ്പുറം ഒരു ഉദ്ദേശ്യം</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+<li>✅ സാമൂഹിക മാറ്റം സൃഷ്ടിക്കുക</li>
+<li>✅ പരിസ്ഥിതി സംരക്ഷണം</li>
+<li>✅ മനുഷ്യ മൂല്യങ്ങൾ ഉയർത്തുക</li>
+</ul>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>ബ്രാൻഡ് അഭിമാനം</li>
+<li>ദീർഘകാല വിശ്വാസ്യത</li>
+<li>സാമൂഹിക അംഗീകാരം</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>ഷോർട്ട്-ടേം ലാഭം കുറയാം</li>
+<li>&quot;Greenwashing&quot; ആരോപണം</li>
+<li>ചെലവ് കൂടാം</li>
+</ul>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<p>Tata Group</p>
+<ul>
+<li>&quot;Leadership with Trust&quot;</li>
+<li>സാമൂഹിക ഉത്തരവാദിത്തം – Tata Memorial Hospital, Tata Education Trust</li>
+</ul>
+<p>ITC</p>
+<ul>
+<li>&quot;Responsible Luxury&quot;</li>
+<li>പരിസ്ഥിതി സൗഹൃദ ഉൽപ്പന്നങ്ങൾ, കാർബൺ പോസിറ്റീവ്</li>
+</ul>
+<p>Amul</p>
+<ul>
+<li>&quot;The Taste of India&quot;</li>
+<li>കർഷകരുടെ ക്ഷേമം, വെള്ള വിപ്ലവം</li>
+</ul>
+<ul>
+<li>Marketing 2.0 vs 3.0</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Marketing 2.0</th>
+<th>Marketing 3.0</th>
+</tr>
+<tr>
+<td>കേന്ദ്രബിന്ദു</td>
+<td>ഉപഭോക്തൃ ആവശ്യം</td>
+<td>മനുഷ്യ മൂല്യങ്ങൾ</td>
+</tr>
+<tr>
+<td>ലക്ഷ്യം</td>
+<td>വിൽപ്പന + സന്തുഷ്ടി</td>
+<td>ലാഭ + സാമൂഹിക നന്മ</td>
+</tr>
+<tr>
+<td>കമ്യൂണിക്കേഷൻ</td>
+<td>Two-way</td>
+<td>Collaborative</td>
+</tr>
+<tr>
+<td>ഉദ്ദേശ്യം</td>
+<td>ബിസിനസ് ലക്ഷ്യം</td>
+<td>സാമൂഹിക ലക്ഷ്യം</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>Nike</td>
+<td>Tata</td>
+</tr>
+</table></div>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Marketing 3.0 = Values Age (മൂല്യ യുഗം)</li>
+<li>⭐ USP: Purpose-Driven, Social Responsibility</li>
+<li>⭐ കാലഘട്ടം: 2000-2010</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="134-marketing-40-മർകകററഗ-40">1.3.4 Marketing 4.0 | മാർക്കറ്റിംഗ് 4.0</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing 4.0 എന്നത് ഡിജിറ്റൽ-കേന്ദ്രീകൃത (Digital-Centric) മാർക്കറ്റിംഗാണ്. &quot;ഓൺലൈൻ + ഓഫ്‌ലൈൻ&quot; (OMO - Online-Merge-Offline) എന്ന ആശയമാണ് ഇവിടെ പ്രധാനം.</p>
+</div>
+<ul>
+<li>പ്രധാന സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ഡിജിറ്റൽ-കേന്ദ്രീകൃതം</td>
+<td>സോഷ്യൽ മീഡിയ, മൊബൈൽ, AI</td>
+</tr>
+<tr>
+<td>OMO</td>
+<td>ഓൺലൈനും ഓഫ്‌ലൈനും ഒരുമിച്ച്</td>
+</tr>
+<tr>
+<td>വ്യക്തിഗത മാർക്കറ്റിംഗ്</td>
+<td>Big Data ഉപയോഗിച്ച് Personalization</td>
+</tr>
+<tr>
+<td>ഇൻഫ്ലുവൻസർ മാർക്കറ്റിംഗ്</td>
+<td>സോഷ്യൽ മീഡിയ ഇൻഫ്ലുവൻസർമാർ</td>
+</tr>
+<tr>
+<td>ഉള്ളടക്ക മാർക്കറ്റിംഗ്</td>
+<td>Content is King</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+<li>✅ ഡിജിറ്റൽ ബന്ധം സൃഷ്ടിക്കുക</li>
+<li>✅ ഡാറ്റ-ആധാരിത തീരുമാനങ്ങൾ</li>
+<li>✅ യഥാർത്ഥ-സമയ (Real-time) ഇടപെടൽ</li>
+</ul>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>കുറഞ്ഞ ചെലവ്, കൂടുതൽ REACH</li>
+<li>കൃത്യമായ ടാർഗറ്റിംഗ്</li>
+<li>യഥാർത്ഥ-സമയ വിശകലനം</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>ഡിജിറ്റൽ വിഭജനം (Digital Divide)</li>
+<li>സ്വകാര്യതാ ആശങ്കകൾ</li>
+<li>ഓൺലൈൻ അപകടങ്ങൾ</li>
+</ul>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<p>Jio</p>
+<ul>
+<li>&quot;Digital Life&quot;</li>
+<li>4G വരവ് മൂലം ഇന്ത്യയിലെ ഡിജിറ്റൽ വിപ്ലവം</li>
+<li>JioMart, JioCinema, JioSaavn</li>
+</ul>
+<p>Flipkart</p>
+<ul>
+<li>&quot;Big Billion Days&quot;</li>
+<li>AI-ആധാരിത Recommendation</li>
+<li>Real-time Inventory Management</li>
+</ul>
+<p>Zomato</p>
+<ul>
+<li>&quot;Better Food for More People&quot;</li>
+<li>App-ആധാരിത ഫുഡ് ഡെലിവറി</li>
+<li>Social Media Marketing</li>
+</ul>
+<p>Asian Paints</p>
+<ul>
+<li>&quot;Har Ghar Kuch Kehta Hai&quot;</li>
+<li>Digital Color Selection Tool</li>
+<li>Online + Offline Experience</li>
+</ul>
+<ul>
+<li>Marketing 3.0 vs 4.0</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Marketing 3.0</th>
+<th>Marketing 4.0</th>
+</tr>
+<tr>
+<td>കേന്ദ്രബിന്ദു</td>
+<td>മൂല്യങ്ങൾ</td>
+<td>ഡിജിറ്റൽ അനുഭവം</td>
+</tr>
+<tr>
+<td>പ്ലാറ്റ്ഫോം</td>
+<td>ട്രഡീഷണൽ</td>
+<td>ഡിജിറ്റൽ + ട്രഡീഷണൽ</td>
+</tr>
+<tr>
+<td>ഡാറ്റ</td>
+<td>Limited</td>
+<td>Big Data</td>
+</tr>
+<tr>
+<td>കമ്യൂണിക്കേഷൻ</td>
+<td>Collaborative</td>
+<td>Interactive</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>Tata</td>
+<td>Jio, Flipkart</td>
+</tr>
+</table></div>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Marketing 4.0 = Digital Age (ഡിജിറ്റൽ യുഗം)</li>
+<li>⭐ USP: OMO, AI, Big Data, Social Media</li>
+<li>⭐ കാലഘട്ടം: 2010-2020</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="135-marketing-50-മർകകററഗ-50">1.3.5 Marketing 5.0 | മാർക്കറ്റിംഗ് 5.0</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing 5.0 എന്നത് സാങ്കേതികവിദ്യ-മനുഷ്യത്വ-കേന്ദ്രീകൃത (Technology-for-Humanity) മാർക്കറ്റിംഗാണ്. &quot;സാങ്കേതികവിദ്യ മനുഷ്യൻ്റെ നന്മയ്ക്ക്&quot; എന്നതാണ് മുദ്രാവാക്യം.</p>
+</div>
+<ul>
+<li>പ്രധാന സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Tech-for-Humanity</td>
+<td>AI, IoT, VR/AR മനുഷ്യനുവേണ്ടി</td>
+</tr>
+<tr>
+<td>Hyper-Personalization</td>
+<td>വ്യക്തിഗത അനുഭവം അത്യന്തം</td>
+</tr>
+<tr>
+<td>Predictive Marketing</td>
+<td>ഭാവി ആവശ്യങ്ങൾ മുൻകൂട്ടി കാണൽ</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>പരിസ്ഥിതി സൗഹൃദം</td>
+</tr>
+<tr>
+<td>Emotional AI</td>
+<td>വികാരങ്ങൾ മനസ്സിലാക്കുന്ന AI</td>
+</tr>
+</table></div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+<li>✅ സാങ്കേതികവിദ്യ മനുഷ്യനുവേണ്ടി ഉപയോഗിക്കുക</li>
+<li>✅ ഹൈപ്പർ-വ്യക്തിഗത അനുഭവം</li>
+<li>✅ സുസ്ഥിര വികസനം</li>
+<li>✅ മാനുഷിക ബന്ധം + ടെക്നോളജി</li>
+</ul>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>അത്യന്തം വ്യക്തിഗതം</li>
+<li>മുൻകൂട്ടിയുള്ള സേവനം</li>
+<li>സുസ്ഥിരത</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>സാങ്കേതിക ആശ്രയത്വം</li>
+<li>വ്യക്തിഗത സ്വകാര്യത</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Marketing 4.0</th>
+<th>Marketing 5.0</th>
+</tr>
+<tr>
+<td>കേന്ദ്രബിന്ദു</td>
+<td>ഡിജിറ്റൽ</td>
+<td>Tech + Humanity</td>
+</tr>
+<tr>
+<td>AI Usage</td>
+<td>ഡാറ്റ വിശകലനം</td>
+<td>Emotional AI</td>
+</tr>
+<tr>
+<td>Personalization</td>
+<td>Segment-based</td>
+<td>Hyper-Personal</td>
+</tr>
+<tr>
+<td>Sustainability</td>
+<td>Secondary</td>
+<td>Primary</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>Flipkart</td>
+<td>Tesla, Amazon Alexa</td>
+</tr>
+</table></div>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Marketing 5.0 = Tech-Humanity Age</li>
+<li>⭐ USP: AI for Good, Hyper-Personalization, Sustainability</li>
+<li>⭐ കാലഘട്ടം: 2020-Present</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="136-impact-of-changing-technology-in-marketing">1.3.6 Impact of Changing Technology in Marketing</h3>
+<p>മാർക്കറ്റിംഗിൽ സാങ്കേതികവിദ്യയുടെ സ്വാധീനം</p>
+<ul>
+<li>Technology Impact Table</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സാങ്കേതികവിദ്യ</th>
+<th>മാർക്കറ്റിംഗിലെ സ്വാധീനം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>AI &amp; ML</td>
+<td>Predictive Analytics, Chatbots</td>
+<td>Amazon Recommendation</td>
+</tr>
+<tr>
+<td>Big Data</td>
+<td>Customer Insights, Segmentation</td>
+<td>Netflix Content Strategy</td>
+</tr>
+<tr>
+<td>Social Media</td>
+<td>Brand Building, Engagement</td>
+<td>Instagram Marketing</td>
+</tr>
+<tr>
+<td>Mobile Apps</td>
+<td>M-commerce, Location-based</td>
+<td>Swiggy, Zomato</td>
+</tr>
+<tr>
+<td>IoT</td>
+<td>Smart Products, Connected Devices</td>
+<td>Smart Home Devices</td>
+</tr>
+<tr>
+<td>Blockchain</td>
+<td>Transparency, Trust</td>
+<td>Supply Chain Tracking</td>
+</tr>
+<tr>
+<td>AR/VR</td>
+<td>Virtual Try-on, Experience</td>
+<td>Lenskart Virtual Try</td>
+</tr>
+<tr>
+<td>Voice Search</td>
+<td>Voice Commerce</td>
+<td>Amazon Alexa, Google Home</td>
+</tr>
+</table></div>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<p>Amazon India</p>
+<ul>
+<li>AI-powered Recommendations: &quot;Customers who bought this item also bought&quot;</li>
+<li>Alexa: Voice-based Shopping</li>
+<li>Prime: Subscription-based Loyalty</li>
+</ul>
+<p>Swiggy</p>
+<ul>
+<li>AI for Delivery: Route Optimization</li>
+<li>ML for Prediction: Peak Hour Management</li>
+<li>IoT: Real-time Tracking</li>
+</ul>
+<hr>
+<h2 class="section-title" id="ഭഗ-14-modern-marketing-concepts">📖 ഭാഗം 1.4: Modern Marketing Concepts</h2>
+<p>ആധുനിക മാർക്കറ്റിംഗ് ആശയങ്ങൾ</p>
+<hr>
+<h3 class="subsection-title" id="141-demarketing-ഡമർകകററഗ">1.4.1 Demarketing | ഡിമാർക്കറ്റിംഗ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Demarketing എന്നാൽ, ഒരു ഉൽപ്പന്നത്തിന്റെ അല്ലെങ്കിൽ സേവനത്തിന്റെ ഡിമാൻഡ് കുറയ്ക്കുക എന്നതാണ് ലക്ഷ്യമാക്കുന്ന മാർക്കറ്റിംഗ് തന്ത്രം. സാധാരണയായി ഡിമാൻഡ് അധികമാകുമ്പോഴോ, പരിസ്ഥിതി സംരക്ഷണത്തിനോ, ആരോഗ്യ കാരണങ്ങളാൽ ഉപയോഗിക്കുന്നു.</p>
+</div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+</ul>
+<ol>
+<li>✅ അമിത ഡിമാൻഡ് നിയന്ത്രിക്കുക</li>
+<li>✅ പരിസ്ഥിതി സംരക്ഷണം</li>
+<li>✅ ആരോഗ്യ സുരക്ഷ</li>
+<li>✅ വിഭവങ്ങൾ സംരക്ഷിക്കുക</li>
+</ol>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ഡിമാൻഡ് കുറയ്ക്കൽ</td>
+<td>വിൽപ്പന പ്രോത്സാഹനത്തിന് പകരം നിയന്ത്രണം</td>
+</tr>
+<tr>
+<td>സ്വയംബോധം</td>
+<td>ഉപഭോക്താവിന് ബോധവൽക്കരണം</td>
+</tr>
+<tr>
+<td>സാമൂഹിക നന്മ</td>
+<td>പൊതുനന്മ ലക്ഷ്യമാക്കി</td>
+</tr>
+<tr>
+<td>സർക്കാർ/കമ്പനി</td>
+<td>രണ്ടും ചേർന്ന് നടത്താം</td>
+</tr>
+</table></div>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>വിഭവ സംരക്ഷണം</li>
+<li>പരിസ്ഥിതി സംരക്ഷണം</li>
+<li>ആരോഗ്യ സുരക്ഷ</li>
+<li>ദീർഘകാല നിലനിൽപ്പ്</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>ചെലവ് കൂടാം</li>
+<li>ഉപഭോക്തൃ എതിർപ്പ്</li>
+<li>വിപണി വിഹിതം നഷ്ടപ്പെടാം</li>
+</ul>
+<ul>
+<li>ഇന്ത്യൻ/കേരള ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>പുകയില നിയന്ത്രണം</li>
+</ol>
+<ul>
+<li>സർക്കാർ Demarketing: &quot;Tobacco Kills&quot; പരസ്യങ്ങൾ</li>
+<li>ചിത്രങ്ങൾ: സിഗരറ്റ് പാക്കറ്റുകളിലെ മുന്നറിയിപ്പ് ചിത്രങ്ങൾ</li>
+</ul>
+<ol>
+<li>കേരള സർക്കാർ – മദ്യനിയന്ത്രണം</li>
+</ol>
+<ul>
+<li>&quot;മദ്യം ആരോഗ്യത്തിന് ഹാനികരം&quot; ബോധവൽക്കരണം</li>
+<li>ബാർ ലൈസൻസ് കുറച്ചു (2014-15)</li>
+</ul>
+<ol>
+<li>വൈദ്യുതി – Load Shedding Awareness</li>
+</ol>
+<ul>
+<li>KSEB: &quot;Save Electricity&quot; കാമ്പെയ്ൻ</li>
+<li>Peak Hour-ൽ ഉപയോഗം കുറയ്ക്കാൻ പ്രോത്സാഹനം</li>
+</ul>
+<ol>
+<li>COVID-19 – Mask &amp; Social Distancing</li>
+</ol>
+<ul>
+<li>&quot;Stay Home, Stay Safe&quot; – പുറത്തിറങ്ങൽ കുറയ്ക്കാൻ</li>
+</ul>
+<ul>
+<li>Case Example: Kerala Government – Liquor Control</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│           CASE: KERALA LIQUOR DEMARETING                    │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  PROBLEM: ക്രമരഹിത മദ്യ ഉപയോഗം, ആരോഗ്യ പ്രശ്നങ്ങൾ          │
+│                                                             │
+│  STRATEGY:                                                  │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │ Reduce Bars │  │ Awareness   │  │ Alternatives│         │
+│  │ (638→306)   │  │ Campaigns   │  │ (Abkari)    │         │
+│  └─────────────┘  └─────────────┘  └─────────────┘         │
+│                                                             │
+│  RESULT:                                                    │
+│  • മദ്യ ഉപയോഗം കുറഞ്ഞു                                     │
+│  • ആരോഗ്യച്ചെലവ് കുറഞ്ഞു                                   │
+│  • എന്നാൽ അനധികൃത മദ്യ വിൽപ്പന കൂടി                        │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Demarketing = Demand Reduction</li>
+<li>⭐ Types: General, Selective, Ostensible</li>
+<li>⭐ Examples: Tobacco, Alcohol, Power Saving</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="142-remarketing-റമർകകററഗ">1.4.2 Remarketing | റീമാർക്കറ്റിംഗ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Remarketing (Retargeting) എന്നാൽ, ഒരു വെബ്സൈറ്റ് സന്ദർശിച്ച് ഉൽപ്പന്നം കണ്ടെങ്കിലും വാങ്ങാത്ത ഉപഭോക്താക്കളെ വീണ്ടും ലക്ഷ്യമിട്ട് പരസ്യം കാണിക്കുന്ന ഡിജിറ്റൽ മാർക്കറ്റിംഗ് തന്ത്രമാണ്.</p>
+</div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+</ul>
+<ol>
+<li>✅ ഉപേക്ഷിച്ച കാർട്ട് (Abandoned Cart) വീണ്ടിയും ലക്ഷ്യമിടുക</li>
+<li>✅ ബ്രാൻഡ് ഓർമ്മിപ്പിക്കുക</li>
+<li>✅ വിൽപ്പന പൂർത്തിയാക്കുക</li>
+<li>✅ ബ്രാൻഡ് ലോയൽറ്റി വർദ്ധിപ്പിക്കുക</li>
+</ol>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ടാർഗറ്റഡ്</td>
+<td>നിർദ്ദിഷ്ട ഉപഭോക്താക്കളെ മാത്രം</td>
+</tr>
+<tr>
+<td>പേഴ്സണലൈസ്ഡ്</td>
+<td>അവരുടെ താൽപ്പര്യം അനുസരിച്ച്</td>
+</tr>
+<tr>
+<td>കുറഞ്ഞ ചെലവ്</td>
+<td>പരസ്യച്ചെലവ് കുറവ്</td>
+</tr>
+<tr>
+<td>ഉയർന്ന ROI</td>
+<td>കൺവേഴ്ഷൻ നിരക്ക് കൂടുതൽ</td>
+</tr>
+</table></div>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>കൺവേഴ്ഷൻ നിരക്ക് 2-3 മടങ്ങ് കൂടുതൽ</li>
+<li>ബ്രാൻഡ് ഓർമ്മ</li>
+<li>കുറഞ്ഞ ചെലവ്, കൂടുതൽ ഫലം</li>
+<li>വ്യക്തിഗത അനുഭവം</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>&quot;Stalking&quot; എന്ന തോന്നൽ</li>
+<li>Privacy ആശങ്കകൾ</li>
+<li>Ad Fatigue (പരസ്യം കണ്ട് അസ്വസ്ഥത)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തരം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Standard Remarketing</td>
+<td>Google Display Network-ൽ പരസ്യം</td>
+<td>Amazon-ന്റെ പരസ്യങ്ങൾ</td>
+</tr>
+<tr>
+<td>Dynamic Remarketing</td>
+<td>കണ്ട പ്രത്യേക ഉൽപ്പന്നം കാണിക്കുന്നു</td>
+<td>Flipkart-ന്റെ Product Ads</td>
+</tr>
+<tr>
+<td>Video Remarketing</td>
+<td>YouTube-ൽ പരസ്യം</td>
+<td>YouTube Skip Ads</td>
+</tr>
+<tr>
+<td>Email Remarketing</td>
+<td>ഇമെയിൽ അയയ്ക്കുന്നു</td>
+<td>&quot;Your cart is waiting!&quot;</td>
+</tr>
+<tr>
+<td>Social Remarketing</td>
+<td>Facebook, Instagram-ൽ</td>
+<td>Instagram Product Ads</td>
+</tr>
+</table></div>
+<ul>
+<li>ഇന്ത്യൻ/കേരള ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Amazon India</li>
+</ol>
+<ul>
+<li>ഒരു ഫോൺ കണ്ടാൽ, Facebook-ൽ അതേ ഫോണിന്റെ പരസ്യം</li>
+<li>&quot;Still interested in iPhone 15?&quot;</li>
+</ul>
+<ol>
+<li>Myntra</li>
+</ol>
+<ul>
+<li>ഡ്രസ്സ് കാർട്ടിൽ ചേർത്ത് വാങ്ങാതിരുന്നാൽ</li>
+<li>&quot;Complete your look with 20% off!&quot;</li>
+</ul>
+<ol>
+<li>MakeMyTrip</li>
+</ol>
+<ul>
+<li>ഫ്ലൈറ്റ് തിരഞ്ഞെടുത്ത് ബുക്ക് ചെയ്യാതിരുന്നാൽ</li>
+<li>&quot;Price dropped! Book now&quot;</li>
+</ul>
+<ul>
+<li>Case Example: Flipkart Remarketing</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│        CASE: FLIPKART REMARKETING                           │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STEP 1: User visits Flipkart → Views Nike Shoes           │
+│            ↓                                                │
+│  STEP 2: Adds to cart but doesn&#x27;t buy                      │
+│            ↓                                                │
+│  STEP 3: Leaves website                                    │
+│            ↓                                                │
+│  STEP 4: USER SEES ADS:                                     │
+│          • Facebook: &quot;Nike Shoes - 30% Off&quot;                │
+│          • Instagram: &quot;Your cart misses you!&quot;              │
+│          • Google: &quot;Best price on Nike Shoes&quot;              │
+│            ↓                                                │
+│  STEP 5: User clicks → Returns → Completes purchase        │
+│                                                             │
+│  RESULT: 70% higher conversion than normal ads             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Remarketing = Retargeting</li>
+<li>⭐ Tools: Google Ads, Facebook Pixel</li>
+<li>⭐ Key Metric: Conversion Rate</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="143-guerrilla-marketing-ഗറലല-മർകകററഗ">1.4.3 Guerrilla Marketing | ഗറില്ല മാർക്കറ്റിംഗ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Guerrilla Marketing എന്നാൽ, കുറഞ്ഞ ബജറ്റിൽ, അപ്രതീക്ഷിതമായ, ക്രിയേറ്റീവ് രീതിയിൽ മാർക്കറ്റിംഗ് ചെയ്യുന്ന തന്ത്രമാണ്. &quot;പെട്ടെന്ന് ആക്രമിച്ച്, ആഘാതം സൃഷ്ടിച്ച്, പെട്ടെന്ന് മാറുക&quot; എന്ന ഗറില്ല യുദ്ധ തന്ത്രത്തിൽ നിന്നാണ് പേര് വന്നത്.</p>
+</div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+</ul>
+<ol>
+<li>✅ കുറഞ്ഞ ചെലവിൽ വലിയ ആഘാതം</li>
+<li>✅ വൈറൽ ആകുക (Viral)</li>
+<li>✅ ബ്രാൻഡ് ഓർമ്മ സൃഷ്ടിക്കുക</li>
+<li>✅ മാധ്യമ ശ്രദ്ധ നേടുക</li>
+</ol>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കുറഞ്ഞ ബജറ്റ്</td>
+<td>വലിയ പരസ്യ ബജറ്റ് അപേക്ഷിച്ച് കുറവ്</td>
+</tr>
+<tr>
+<td>ക്രിയേറ്റീവ്</td>
+<td>അസാധാരണമായ ആശയങ്ങൾ</td>
+</tr>
+<tr>
+<td>അപ്രതീക്ഷിതം</td>
+<td>ഉപഭോക്താവിന് surprise</td>
+</tr>
+<tr>
+<td>ഇന്ററാക്ടീവ്</td>
+<td>ഉപഭോക്താവിനെ പങ്കെടുപ്പിക്കുന്നു</td>
+</tr>
+<tr>
+<td>Viral Potential</td>
+<td>സോഷ്യൽ മീഡിയയിൽ പടരാൻ സാധ്യത</td>
+</tr>
+</table></div>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>കുറഞ്ഞ ചെലവ്, കൂടുതൽ റീച്ച്</li>
+<li>വൈറൽ ആകാൻ സാധ്യത</li>
+<li>ബ്രാൻഡ് ഓർമ്മ സൃഷ്ടിക്കുന്നു</li>
+<li>മാധ്യമ കവറേജ്</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>റിസ്ക് കൂടുതൽ</li>
+<li>നിയമപരമായ പ്രശ്നങ്ങൾ</li>
+<li>Negative Publicity സാധ്യത</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തരം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Ambient Marketing</td>
+<td>പൊതു സ്ഥലങ്ങളിൽ</td>
+<td>ബസ് സ്റ്റോപ്പ് പരസ്യം</td>
+</tr>
+<tr>
+<td>Ambush Marketing</td>
+<td>മറ്റോരുടെ ഇവന്റ് ഉപയോഗിക്കുന്നു</td>
+<td>FIFA-യിൽ അധികൃത സ്പോൺസർ അല്ലാത്തവർ</td>
+</tr>
+<tr>
+<td>Stealth Marketing</td>
+<td>രഹസ്യമായി</td>
+<td>Product Placement in Movies</td>
+</tr>
+<tr>
+<td>Viral Marketing</td>
+<td>സോഷ്യൽ മീഡിയയിൽ പടരുന്നു</td>
+<td>Challenge Videos</td>
+</tr>
+<tr>
+<td>Street Marketing</td>
+<td>തെരുവുകളിൽ</td>
+<td>Flash Mobs</td>
+</tr>
+<tr>
+<td>Experiential</td>
+<td>അനുഭവം നൽകുന്നു</td>
+<td>Pop-up Stores</td>
+</tr>
+</table></div>
+<ul>
+<li>ഇന്ത്യൻ/കേരള ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Amul – Topical Advertising</li>
+</ol>
+<ul>
+<li>&quot;Amul Girl&quot; – നിലവിലെ സംഭവങ്ങളെ കാർട്ടൂണിൽ ചിത്രീകരിക്കുന്നു</li>
+<li>കുറഞ്ഞ ചെലവിൽ, വലിയ ആഘാതം</li>
+<li>&quot;Utterly Butterly Delicious&quot;</li>
+</ul>
+<ol>
+<li>Zomato – Billboard Campaign</li>
+</ol>
+<ul>
+<li>&quot;MC BC&quot; (Mac n&#x27; Cheese, Butter Chicken) ബില്ല്ബോർഡ്</li>
+<li>വിവാദം → വൈറൽ → ബ്രാൻഡ് ടോക്ക്</li>
+</ul>
+<ol>
+<li>Kerala Tourism – &quot;Human by Nature&quot;</li>
+</ol>
+<ul>
+<li>Kochi Biennale-യിൽ ഇന്ററാക്ടീവ് ഇൻസ്റ്റലേഷൻ</li>
+<li>വളരെ കുറഞ്ഞ ചെലവിൽ വലിയ കവറേജ്</li>
+</ul>
+<ol>
+<li>Blinkit (Grofers) – 10-Min Delivery</li>
+</ol>
+<ul>
+<li>&quot;Doodh mangoge, doodh denge&quot; – Meme Marketing</li>
+<li>Social Media-ൽ വൈറൽ ആയി</li>
+</ul>
+<ul>
+<li>Case Example: Amul&#x27;s Guerrilla Marketing</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│        CASE: AMUL GUERRILLA MARKETING                       │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STRATEGY: Topical Advertising (നിലവിലെ വിഷയങ്ങൾ)          │
+│                                                             │
+│  METHOD:                                                    │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │ Daily News  │  │ Amul Girl   │  │ Witty       │         │
+│  │ Events      │  │ Cartoon     │  │ Caption     │         │
+│  └─────────────┘  └─────────────┘  └─────────────┘         │
+│                                                             │
+│  EXAMPLES:                                                  │
+│  • Cricket World Cup → &quot;World Cup Ke Liye Best Butter&quot;     │
+│  • Elections → &quot;Vote Butterly&quot;                             │
+│  • COVID → &quot;Amul - The Taste of India, Stay Home&quot;          │
+│                                                             │
+│  RESULT:                                                    │
+│  • 50+ years of consistent branding                        │
+│  • Zero traditional ad spend                               │
+│  • Most recognizable mascot in India                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Guerrilla = Low Budget, High Impact</li>
+<li>⭐ Coined by: Jay Conrad Levinson (1984)</li>
+<li>⭐ Risk: Legal issues, Negative PR</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="144-ambush-marketing-ആബഷ-മർകകററഗ">1.4.4 Ambush Marketing | ആംബഷ് മാർക്കറ്റിംഗ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Ambush Marketing എന്നാൽ, ഒരു കമ്പനി അധികൃത സ്പോൺസർ അല്ലാതിരിക്കെ, മറ്റൊരു കമ്പനിയുടെ സ്പോൺസർ ചെയ്ത ഇവന്റിനോട് ബന്ധപ്പെട്ട് പരസ്യം ചെയ്യുന്ന തന്ത്രമാണ്. &quot;പതിയിരுந்த് ആക്രമിക്കുക&quot; എന്ന അർത്ഥത്തിലാണ് പേര്.</p>
+</div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+</ul>
+<ol>
+<li>✅ സ്പോൺസർഷിപ്പ് ചെലവ് ഒഴിവാക്കുക</li>
+<li>✅ ഇവന്റിന്റെ പ്രചാരം ഉപയോഗിക്കുക</li>
+<li>✅ ബ്രാൻഡ് വിസിബിലിറ്റി നേടുക</li>
+<li>✅ മത്സരക്കാരനെ മറികടക്കുക</li>
+</ol>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>അനധികൃതം</td>
+<td>അധികൃത സ്പോൺസർ അല്ല</td>
+</tr>
+<tr>
+<td>ഇവന്റ്-ആധാരിതം</td>
+<td>പ്രത്യേക ഇവന്റുമായി ബന്ധം</td>
+</tr>
+<tr>
+<td>ചെലവ് കുറവ്</td>
+<td>ഔദ്യോഗിക സ്പോൺസർഷിപ്പിനേക്കാൾ കുറവ്</td>
+</tr>
+<tr>
+<td>നിയമപരമായ അപകടം</td>
+<td>നിയമനടപടി സാധ്യത</td>
+</tr>
+</table></div>
+<ul>
+<li>ഗുണങ്ങൾ</li>
+<li>കുറഞ്ഞ ചെലവിൽ വലിയ EXPOSURE</li>
+<li>മത്സരക്കാരനെ &quot;ആംബഷ്&quot; ചെയ്യാം</li>
+<li>Creative Freedom</li>
+</ul>
+<ul>
+<li>പരിമിതികൾ</li>
+<li>നിയമപരമായ പ്രശ്നങ്ങൾ</li>
+<li>Negative Publicity</li>
+<li>ഇവന്റ് ഓർഗനൈസറുടെ എതിർപ്പ്</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തരം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Direct Ambush</td>
+<td>ഇവന്റിനോട് നേരിട്ട് ബന്ധം</td>
+<td>ഇവന്റിന് സമീപം പരസ്യം</td>
+</tr>
+<tr>
+<td>Indirect Ambush</td>
+<td>ഇവന്റിന്റെ തീം ഉപയോഗിക്കുന്നു</td>
+<td>&quot;World Cup Special Offer&quot;</td>
+</tr>
+<tr>
+<td>Predatory Ambushing</td>
+<td>മത്സരക്കാരനെ തകർക്കാൻ</td>
+<td>Competitor&#x27;s event disrupt</td>
+</tr>
+<tr>
+<td>Insurgent Ambushing</td>
+<td>അനധികൃത പ്രവർത്തനം</td>
+<td>Fake merchandise</td>
+</tr>
+</table></div>
+<ul>
+<li>ഇന്ത്യൻ/കേരള ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Nike vs Adidas – Cricket World Cup</li>
+</ol>
+<ul>
+<li>Adidas = Official Sponsor</li>
+<li>Nike = &quot;Bleed Blue&quot; campaign (unofficial)</li>
+<li>Nike-ന് വലിയ ബ്രാൻഡ് റിക്കോൾ ലഭിച്ചു</li>
+</ul>
+<ol>
+<li>Pepsi vs Coca-Cola – IPL</li>
+</ol>
+<ul>
+<li>Pepsi = Official IPL Sponsor (2013-2015)</li>
+<li>Coca-Cola = Team Sponsorship (CSK, MI)</li>
+<li>Indirect Ambush through team association</li>
+</ul>
+<ol>
+<li>Byju&#x27;s – Cricket</li>
+</ol>
+<ul>
+<li>Byju&#x27;s = Team India Jersey Sponsor</li>
+<li>Competitors used &quot;Cricket Season&quot; campaigns</li>
+<li>Without being official sponsors</li>
+</ul>
+<ul>
+<li>Case Example: Nike&#x27;s &quot;Bleed Blue&quot; Ambush</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     CASE: NIKE &quot;BLEED BLUE&quot; AMBUSH MARKETING                │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  EVENT: ICC Cricket World Cup 2011                          │
+│                                                             │
+│  OFFICIAL SPONSOR: Adidas (Indian Team Kit)                │
+│                                                             │
+│  NIKE&#x27;S STRATEGY:                                           │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │ &quot;Bleed Blue&quot;│  │ Fan Merch   │  │ Social Media│         │
+│  │ Campaign    │  │ (Not Official│  │ #BleedBlue  │         │
+│  │             │  │  Jersey)    │  │             │         │
+│  └─────────────┘  └─────────────┘  └─────────────┘         │
+│                                                             │
+│  RESULT:                                                    │
+│  • Nike became MORE associated with Indian Cricket         │
+│  • Without spending on official sponsorship                │
+│  • &quot;Bleed Blue&quot; became iconic slogan                       │
+│                                                             │
+│  AFTERMATH:                                                 │
+│  • ICC tightened anti-ambush rules                         │
+│  • &quot;Clean Stadium&quot; policy implemented                      │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Ambush = Unofficial association with event</li>
+<li>⭐ Risk: Legal action, brand damage</li>
+<li>⭐ Famous: Nike vs Adidas, Pepsi vs Coke</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="145-cause-related-marketing-കസ-റലററഡ-മർകകററഗ">1.4.5 Cause-Related Marketing | കോസ്-റിലേറ്റഡ് മാർക്കറ്റിംഗ്</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Cause-Related Marketing (CRM) എന്നാൽ, ഒരു കമ്പനി ഒരു സാമൂഹിക/പരിസ്ഥിതി കാരണത്തോട് (Social Cause) ബന്ധപ്പെട്ട് മാർക്കറ്റിംഗ് ചെയ്യുന്ന തന്ത്രമാണ്. &quot;നിങ്ങൾ വാങ്ങുന്നു, ഞങ്ങൾ സംഭാവന ചെയ്യുന്നു&quot; എന്ന രീതി.</p>
+</div>
+<ul>
+<li>ലക്ഷ്യങ്ങൾ</li>
+</ul>
+<ol>
+<li>✅ സാമൂഹിക നന്മ നേടുക</li>
+<li>✅ ബ്രാൻഡ് ഇമേജ് മെച്ചപ്പെടുത്തുക</li>
+<li>✅ ഉപഭോക്തൃ വിശ്വാസം നേടുക</li>
+<li>✅ വിൽപ്പന വർദ്ധിപ്പിക്കുക</li>
+</ol>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കാരണ-ആധാരിതം</td>
+<td>പ്രത്യേക സാമൂഹിക കാരണം</td>
+</tr>
+<tr>
+<td>പരസ്പര ലാഭം</td>
+<td>കമ്പനിക്കും കാരണത്തിനും ലാഭം</td>
+</tr>
+<tr>
+<td>ട്രാൻസ്പരൻസി</td>
+<td>വ്യക്തമായ കമ്മിറ്റ്മെന്റ്</td>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ പങ്കാളിത്തം</td>
+<td>ഉപഭോക്താവിന് നന്മയുടെ അനുഭവം</td>
+</tr>
+</table></div>
+<ul>
+<li>ഗുണങ്ങൾ (Advantages)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഗുണം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>ബ്രാൻഡ് ലോയൽറ്റി വർദ്ധന</td>
+<td>ഉപഭോക്താവിന് നല്ല കാര്യം ചെയ്യുന്ന അനുഭവം; ദീർഘകാല ബന്ധം സൃഷ്ടിക്കുന്നു</td>
+</tr>
+<tr>
+<td>പോസിറ്റീവ് പബ്ലിസിറ്റി</td>
+<td>മാധ്യമങ്ങൾ സ്വതന്ത്രമായി കവറേജ് നൽകുന്നു; WOM (Word of Mouth) വർദ്ധന</td>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ ആത്മവിശ്വാസം</td>
+<td>&quot;എന്റെ വാങ്ങൽ ഒരു നല്ല കാര്യത്തിന്&quot; എന്ന തോന്നൽ</td>
+</tr>
+<tr>
+<td>ഉദ്യോഗസ്ഥർക്ക് പ്രചോദനം</td>
+<td>ജീവനക്കാർക്ക് അഭിമാനം; ടീം മോറൽ കൂടുന്നു</td>
+</tr>
+<tr>
+<td>മത്സര വ്യത്യാസം</td>
+<td>മറ്റ് ബ്രാൻഡുകളിൽ നിന്ന് വേറിട്ട് നിൽക്കുന്നു</td>
+</tr>
+<tr>
+<td>സാമൂഹിക അംഗീകാരം</td>
+<td>സർക്കാർ, NGO-കൾ എന്നിവരുടെ പിന്തുണ ലഭിക്കുന്നു</td>
+</tr>
+<tr>
+<td>ദീർഘകാല ലാഭം</td>
+<td>ഷോർട്ട്-ടേം വിൽപ്പനയ്ക്കപ്പുറം ദീർഘകാല ബ്രാൻഡ് മൂല്യം</td>
+</tr>
+</table></div>
+<ul>
+<li>പരിമിതികൾ (Disadvantages)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>പരിമിതി</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>&quot;Greenwashing&quot; ആരോപണം</td>
+<td>യഥാർത്ഥ സംഭാവനയില്ലാതെ പബ്ലിസിറ്റി മാത്രം എന്ന് കരുതപ്പെടാം</td>
+</tr>
+<tr>
+<td>ചെലവ് കൂടാം</td>
+<td>സംഭാവന + മാർക്കറ്റിംഗ് ചെലവ് = കൂടിയ മൊത്തം ചെലവ്</td>
+</tr>
+<tr>
+<td>കാരണത്തിന് അപകടം</td>
+<td>കമ്പനിക്ക് തട്ടുകിടയുണ്ടായാൽ കാരണത്തിനും നഷ്ടം</td>
+</tr>
+<tr>
+<td>ഉപഭോക്തൃ സംശയം</td>
+<td>&quot;എത്ര ശതമാനം സംഭാവന ചെയ്യുന്നു?&quot; എന്ന് ചോദിക്കും</td>
+</tr>
+<tr>
+<td>നിയമപരമായ നിയന്ത്രണം</td>
+<td>സംഭാവനയുടെ വ്യക്തത നിയമപരമായി വേണം</td>
+</tr>
+<tr>
+<td>മത്സരം</td>
+<td>എല്ലാ കമ്പനികളും CRM ചെയ്യുമ്പോൾ വ്യത്യാസം ഇല്ലാതാകുന്നു</td>
+</tr>
+</table></div>
+<ul>
+<li>ഇന്ത്യൻ/കേരള ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Tata Tea – &quot;Jaago Re&quot;</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കാരണം</td>
+<td>വോട്ടവകാശ ബോധവൽക്കരണം</td>
+</tr>
+<tr>
+<td>കാമ്പെയ്ൻ</td>
+<td>&quot;Jaago Re&quot; (ജാഗോ രേ)</td>
+</tr>
+<tr>
+<td>ഫലം</td>
+<td>യുവജനങ്ങളിൽ രാഷ്ട്രീയ ബോധം വർദ്ധിപ്പിച്ചു</td>
+</tr>
+<tr>
+<td>ബ്രാൻഡ് ബെനിഫിറ്റ്</td>
+<td>Tata Tea = &quot;സാമൂഹിക ഉത്തരവാദിത്തമുള്ള ബ്രാൻഡ്&quot;</td>
+</tr>
+</table></div>
+<ol>
+<li>ITC – &quot;Classmate&quot; Notebook (Education for All)</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കാരണം</td>
+<td>വിദ്യാഭ്യാസം</td>
+</tr>
+<tr>
+<td>കാമ്പെയ്ൻ</td>
+<td>ഓരോ Classmate Notebook-നും വിദ്യാർത്ഥികൾക്ക് സഹായം</td>
+</tr>
+<tr>
+<td>ഫലം</td>
+<td>വിദ്യാർത്ഥികൾ Classmate തിരഞ്ഞെടുത്തു</td>
+</tr>
+<tr>
+<td>ബ്രാൻഡ് ബെനിഫിറ്റ്</td>
+<td>&quot;Education Partner&quot; എന്ന ഇമേജ്</td>
+</tr>
+</table></div>
+<ol>
+<li>HUL – &quot;Project Shakti&quot;</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കാരണം</td>
+<td>ഗ്രാമീണ സ്ത്രീ സശക്തീകരണം</td>
+</tr>
+<tr>
+<td>കാമ്പെയ്ൻ</td>
+<td>ഗ്രാമീണ സ്ത്രീകൾക്ക് HUL ഉൽപ്പന്നങ്ങൾ വിൽക്കാൻ അവസരം</td>
+</tr>
+<tr>
+<td>ഫലം</td>
+<td>1,36,000+ ശക്തി അമ്മമാർ; ഗ്രാമീണ വിതരണ ശൃംഖല</td>
+</tr>
+<tr>
+<td>ബ്രാൻഡ് ബെനിഫിറ്റ്</td>
+<td>ഗ്രാമീണ വിപണിയിൽ HUL-ന്റെ ആധിപത്യം</td>
+</tr>
+</table></div>
+<ol>
+<li>Kerala – &quot;Haritha Karma Sena&quot; + Corporate</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>കാരണം</td>
+<td>പരിസ്ഥിതി സംരക്ഷണം</td>
+</tr>
+<tr>
+<td>കാമ്പെയ്ൻ</td>
+<td>കമ്പനികൾ Haritha Karma Sena-യ്ക്ക് സ്പോൺസർഷിപ്പ്</td>
+</tr>
+<tr>
+<td>ഉദാഹരണം</td>
+<td>കേരളത്തിലെ ബാങ്കുകൾ, കമ്പനികൾ Green Initiative-ൽ</td>
+</tr>
+<tr>
+<td>ബ്രാൻഡ് ബെനിഫിറ്റ്</td>
+<td>&quot;പരിസ്ഥിതി സൗഹൃദ കമ്പനി&quot; എന്ന ഇമേജ്</td>
+</tr>
+</table></div>
+<ul>
+<li>Case Example: HUL &quot;Project Shakti&quot;</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     CASE: HUL PROJECT SHAKTI                                │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  PROBLEM:                                                   │
+│  • ഗ്രാമീണ വിപണിയിൽ HUL-ന് എത്താൻ കഷ്ടം                   │
+│  • ഗ്രാമീണ സ്ത്രീകൾക്ക് തൊഴിലില്ലായ്മ                       │
+│                                                             │
+│  SOLUTION:                                                  │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐         │
+│  │  Identify   │  │  Train      │  │  Support    │         │
+│  │  Rural Women│  │  as Shakti  │  │  with       │         │
+│  │             │  │  Entrepreneurs│  │  Products   │         │
+│  └─────────────┘  └─────────────┘  └─────────────┘         │
+│                                                             │
+│  RESULT (2024):                                             │
+│  • 136,000+ Shakti Ammas                                   │
+│  • 165,000+ villages reached                               │
+│  • ₹50,000+ monthly income for women                       │
+│  • HUL Rural Revenue: 50%+ of total                        │
+│                                                             │
+│  WIN-WIN:                                                   │
+│  ✓ Women Empowered                                          │
+│  ✓ HUL Market Expanded                                      │
+│  ✓ Social Impact Created                                    │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ CRM = Business + Social Cause</li>
+<li>⭐ Key: Transparency, Genuine Commitment</li>
+<li>⭐ Risk: Greenwashing accusations</li>
+<li>⭐ Famous: Tata Tea (Jaago Re), HUL (Project Shakti)</li>
+</ul>
+<hr>
+<h2 class="section-title" id="ഭഗ-15-value-chain">📖 ഭാഗം 1.5: Value Chain</h2>
+<p>വാല്യൂ ചെയിൻ (മൂല്യ ശൃംഖല)</p>
+<hr>
+<h3 class="subsection-title" id="151-value-chain-introduction">1.5.1 Value Chain – Introduction</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Value Chain എന്നാൽ, ഒരു ഉൽപ്പന്നം അസംസ്കൃത വസ്തുവിൽ നിന്ന് അന്തിമ ഉപഭോക്താവിന് എത്തുന്ന വരെയുള്ള എല്ലാ പ്രവർത്തനങ്ങളുടെയും ഒരു കൂട്ടമാണ്. ഓരോ ഘട്ടത്തിലും മൂല്യം ചേർക്കുന്നു (Value Addition).</p>
+</div>
+<ul>
+<li>ആശയം</li>
+</ul>
+<p>Michael Porter (1985) ആണ് Value Chain Concept അവതരിപ്പിച്ചത്.</p>
+<div class="definition-box">
+<p>&quot;Competitive Advantage&quot; എന്ന പുസ്തകത്തിൽ Porter പറയുന്നു:</p>
+</div>
+<p>&quot;Every firm is a collection of activities that are performed to design, produce, market, deliver, and support its product.&quot;</p>
+<ul>
+<li>സവിശേഷതകൾ</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>സവിശേഷത</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>മൂല്യ സൃഷ്ടി</td>
+<td>ഓരോ ഘട്ടത്തിലും മൂല്യം കൂടുന്നു</td>
+</tr>
+<tr>
+<td>ഇടപെടലുകളുടെ ശൃംഖല</td>
+<td>അസംസ്കൃത വസ്തു → ഉൽപ്പന്നം → ഉപഭോക്താവ്</td>
+</tr>
+<tr>
+<td>പ്രാഥമിക + പിന്തുണ പ്രവർത്തനങ്ങൾ</td>
+<td>രണ്ട് വിഭാഗങ്ങളായി തിരിക്കാം</td>
+</tr>
+<tr>
+<td>കണക്ടഡ്</td>
+<td>ഓരോ ഘട്ടവും മറ്റൊന്നുമായി ബന്ധപ്പെട്ടത്</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="152-michael-porter-value-chain-model">1.5.2 Michael Porter Value Chain Model</h3>
+<ul>
+<li>Value Chain Diagram</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────────┐
+│           MICHAEL PORTER VALUE CHAIN MODEL                      │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │              FIRM INFRASTRUCTURE                        │   │
+│  │         (കമ്പനിയുടെ അടിസ്ഥാന സൗകര്യങ്ങൾ)                │   │
+│  ├─────────────────────────────────────────────────────────┤   │
+│  │              HUMAN RESOURCE MANAGEMENT                  │   │
+│  │              (മനുഷ്യ വിഭവ നിയന്ത്രണം)                   │   │
+│  ├─────────────────────────────────────────────────────────┤   │
+│  │              TECHNOLOGY DEVELOPMENT                     │   │
+│  │              (സാങ്കേതിക വികസനം)                         │   │
+│  ├─────────────────────────────────────────────────────────┤   │
+│  │              PROCUREMENT                                │   │
+│  │              (വാങ്ങൽ/സംഭരണം)                           │   │
+│  └─────────────────────────────────────────────────────────┘   │
+│                          │                                      │
+│                    SUPPORT ACTIVITIES                           │
+│                    (പിന്തുണ പ്രവർത്തനങ്ങൾ)                       │
+│                          │                                      │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │                                                         │   │
+│  │  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐   │   │
+│  │  │ INBOUND │  │OPERATIONS│  │OUTBOUND │  │MARKETING│   │   │
+│  │  │ LOGISTICS│  │         │  │LOGISTICS│  │ &amp; SALES │   │   │
+│  │  │         │  │         │  │         │  │         │   │   │
+│  │  │ഇൻബൗണ്ട് │  │ പ്രവർത്തന│  │ഔട്ട്ബൗണ്ട്│  │മാർക്കറ്റിംഗ്│   │
+│  │  │ ലോജിസ്റ്റിക്സ്│  │         │  │ ലോജിസ്റ്റിക്സ്│  │&amp; വിൽപ്പന │   │
+│  │  └─────────┘  └─────────┘  └─────────┘  └─────────┘   │   │
+│  │       │            │            │            │          │   │
+│  │       └────────────┴────────────┴────────────┘          │   │
+│  │                         │                               │   │
+│  │                  ┌─────────────┐                        │   │
+│  │                  │   SERVICE   │                        │   │
+│  │                  │  (സേവനം)   │                        │   │
+│  │                  └─────────────┘                        │   │
+│  │                                                         │   │
+│  └─────────────────────────────────────────────────────────┘   │
+│                                                                 │
+│              PRIMARY ACTIVITIES                                 │
+│              (പ്രാഥമിക പ്രവർത്തനങ്ങൾ)                            │
+│                                                                 │
+│  MARGIN (ലാഭം) = Total Value Created - Total Cost              │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<h3 class="subsection-title" id="153-primary-activities-പരഥമക-പരവർതതനങങൾ">1.5.3 Primary Activities | പ്രാഥമിക പ്രവർത്തനങ്ങൾ</h3>
+<div class="table-wrapper"><table>
+<tr>
+<th>1️⃣ Inbound Logistics</th>
+<th>ഇൻബൗണ്ട് ലോജിസ്റ്റിക്സ്</th>
+</tr>
+</table></div>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Inbound Logistics എന്നാൽ, അസംസ്കൃത വസ്തുക്കൾ, ഘടകങ്ങൾ, സപ്ലൈകൾ എന്നിവ വിതരണക്കാരിൽ നിന്ന് കമ്പനിയുടെ ഫാക്ടറിയിലേക്ക് എത്തിക്കുന്ന പ്രവർത്തനങ്ങളാണ്.</p>
+</div>
+<ul>
+<li>പ്രവർത്തനങ്ങൾ</li>
+<li>✅ വസ്തുക്കൾ സ്വീകരിക്കൽ (Receiving)</li>
+<li>✅ ഗോഡൗണിൽ സംഭരിക്കൽ (Warehousing)</li>
+<li>✅ ഇൻവെന്ററി നിയന്ത്രണം</li>
+<li>✅ അസംസ്കൃത വസ്തുക്കൾ പ്രൊഡക്ഷനിലേക്ക് മാറ്റൽ</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Amul</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     AMUL - INBOUND LOGISTICS                                │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STEP 1: Milk Collection                                    │
+│  ┌─────────┐                                                │
+│  │ Village │──→ Milk Chilling Centre (Village Level)       │
+│  │ Society │      (ഗ്രാമീണ തണുപ്പിക്കൽ കേന്ദ്രം)           │
+│  └─────────┘                                                │
+│         ↓                                                   │
+│  STEP 2: Transportation                                     │
+│  ┌─────────┐                                                │
+│  │ Chilling│──→ Refrigerated Tankers                       │
+│  │ Centre  │      (തണുപ്പിച്ച ടാങ്കറുകൾ)                   │
+│  └─────────┘                                                │
+│         ↓                                                   │
+│  STEP 3: Processing Plant                                   │
+│  ┌─────────┐                                                │
+│  │  Dairy  │──→ Quality Check → Storage Tanks              │
+│  │  Plant  │      (ഗുണനിലവാര പരിശോധന → സംഭരണ ടാങ്കുകൾ)    │
+│  └─────────┘                                                │
+│                                                             │
+│  VALUE ADDED:                                               │
+│  ✓ Fresh milk collected within 4 hours                     │
+│  ✓ Cold chain maintained                                   │
+│  ✓ Quality tested at every stage                           │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Points</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Suppliers</td>
+<td>36+ lakh farmers (Amul)</td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>18,000+ village societies</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Chilling centres at village level</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Automated testing at collection</td>
+</tr>
+</table></div>
+<hr>
+<div class="table-wrapper"><table>
+<tr>
+<th>2️⃣ Operations</th>
+<th>പ്രവർത്തനങ്ങൾ</th>
+</tr>
+</table></div>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Operations എന്നാൽ, അസംസ്കൃത വസ്തുക്കളെ അന്തിമ ഉൽപ്പന്നമായി മാറ്റുന്ന പ്രവർത്തനങ്ങളാണ്. ഉൽപ്പാദനം, അസംസ്കരണം, പാക്കേജിംഗ്, അസംബ്ലിംഗ് എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.</p>
+</div>
+<ul>
+<li>പ്രവർത്തനങ്ങൾ</li>
+<li>✅ ഉൽപ്പാദനം (Manufacturing)</li>
+<li>✅ അസംസ്കരണം (Processing)</li>
+<li>✅ പാക്കേജിംഗ് (Packaging)</li>
+<li>✅ ക്വാളിറ്റി കൺട്രോൾ</li>
+<li>✅ മെഷീൻ മെയിന്റനൻസ്</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Asian Paints</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     ASIAN PAINTS - OPERATIONS                               │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  INPUT: Raw Materials                                       │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐       │
+│  │ Pigments│  │ Resins  │  │ Solvents│  │Additives│       │
+│  │ (വർണ്ണക│  │ (റെസിൻ) │  │(സോൾവന്റ്)│  │(ആഡിറ്റീവ്)│      │
+│  └─────────┘  └─────────┘  └─────────┘  └─────────┘       │
+│         │           │           │           │               │
+│         └───────────┴───────────┴───────────┘               │
+│                     ↓                                       │
+│  PROCESSING:                                                │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  1. Mixing (മിക്സിംഗ്)                              │   │
+│  │  2. Grinding (പൊടിക്കൽ)                             │   │
+│  │  3. Dispersion (വിതരണം)                            │   │
+│  │  4. Quality Testing (ഗുണനിലവാര പരിശോധന)             │   │
+│  │  5. Tinting (നിറം കൂട്ടൽ)                          │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                     ↓                                       │
+│  OUTPUT: Finished Paint                                     │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐                    │
+│  │ Premium │  │ Economy │  │ Industrial│                  │
+│  │ (ഉന്നതം)│  │ (സാധാരണ)│  │ (വ്യവസായ)│                  │
+│  └─────────┘  └─────────┘  └─────────┘                    │
+│                                                             │
+│  VALUE ADDED:                                               │
+│  ✓ 2000+ shades available                                  │
+│  ✓ Custom colour matching                                  │
+│  ✓ Environment-friendly formulations                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Points</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Plants</td>
+<td>15+ manufacturing plants across India</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Robotic mixing, AI colour matching</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>ISO certified, zero-defect target</td>
+</tr>
+<tr>
+<td>Innovation</td>
+<td>New products: Royale, Apcolite, Ultima</td>
+</tr>
+</table></div>
+<hr>
+<div class="table-wrapper"><table>
+<tr>
+<th>3️⃣ Outbound Logistics</th>
+<th>ഔട്ട്ബൗണ്ട് ലോജിസ്റ്റിക്സ്</th>
+</tr>
+</table></div>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Outbound Logistics എന്നാൽ, തയ്യാറാക്കിയ ഉൽപ്പന്നങ്ങൾ ഫാക്ടറിയിൽ നിന്ന് ഉപഭോക്താവിന് എത്തിക്കുന്ന പ്രവർത്തനങ്ങളാണ്. സംഭരണം, ട്രാൻസ്പോർട്ടേഷൻ, വിതരണം, ഡെലിവറി എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.</p>
+</div>
+<ul>
+<li>പ്രവർത്തനങ്ങൾ</li>
+<li>✅ ഫിനിഷഡ് ഗൂഡ്സ് സംഭരണം</li>
+<li>✅ ഓർഡർ പ്രോസസ്സിംഗ്</li>
+<li>✅ ട്രാൻസ്പോർട്ടേഷൻ</li>
+<li>✅ വിതരണം (Wholesale/Retail)</li>
+<li>✅ ഡെലിവറി</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Flipkart</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     FLIPKART - OUTBOUND LOGISTICS                           │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STEP 1: Order Placement                                    │
+│  ┌─────────┐                                                │
+│  │ Customer│──→ App/Website → Order Confirmed              │
+│  │ (ഉപഭോക്താവ്)│                                            │
+│  └─────────┘                                                │
+│         ↓                                                   │
+│  STEP 2: Warehouse Processing                               │
+│  ┌─────────┐                                                │
+│  │Warehouse│──→ Pick → Pack → Label → Dispatch             │
+│  │(ഗോഡൗൺ)  │      (തിരഞ്ഞെടുക്കൽ → പാക്ക് → ലേബൽ → അയക്കൽ) │
+│  └─────────┘                                                │
+│         ↓                                                   │
+│  STEP 3: Transportation                                     │
+│  ┌─────────┐                                                │
+│  │Delivery │──→ Last Mile Delivery Partners                │
+│  │Hub      │      (അവസാന വിതരണ പങ്കാളികൾ)                  │
+│  └─────────┘                                                │
+│         ↓                                                   │
+│  STEP 4: Customer Delivery                                  │
+│  ┌─────────┐                                                │
+│  │ Customer│──→ Product Delivered + COD/Online Payment     │
+│  │         │      (ഉൽപ്പന്നം ലഭിച്ചു + പണം/ഓൺലൈൻ പേയ്മെന്റ്)│
+│  └─────────┘                                                │
+│                                                             │
+│  VALUE ADDED:                                               │
+│  ✓ Same-day/Next-day delivery                              │
+│  ✓ Real-time tracking                                      │
+│  ✓ Easy returns &amp; exchanges                                │
+│  ✓ Cash on Delivery option                                 │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Points</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Warehouses</td>
+<td>100+ fulfillment centres</td>
+</tr>
+<tr>
+<td>Delivery</td>
+<td>Ekart Logistics (own) + Partners</td>
+</tr>
+<tr>
+<td>Technology</td>
+<td>AI route optimization</td>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>20,000+ pin codes</td>
+</tr>
+</table></div>
+<hr>
+<div class="table-wrapper"><table>
+<tr>
+<th>4️⃣ Marketing &amp; Sales</th>
+<th>മാർക്കറ്റിംഗും വിൽപ്പനയും</th>
+</tr>
+</table></div>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing &amp; Sales എന്നാൽ, ഉൽപ്പന്നത്തെ ഉപഭോക്താവിന് അറിയിക്കുകയും വിൽക്കുകയും ചെയ്യുന്ന പ്രവർത്തനങ്ങളാണ്. പരസ്യം, പ്രോമോഷൻ, വിൽപ്പന ടീം, ചാനൽ മാനേജ്മെന്റ് എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.</p>
+</div>
+<ul>
+<li>പ്രവർത്തനങ്ങൾ</li>
+<li>✅ പരസ്യം (Advertising)</li>
+<li>✅ പ്രോമോഷൻ (Sales Promotion)</li>
+<li>✅ പബ്ലിക് റിലേഷൻസ്</li>
+<li>✅ വിൽപ്പന ടീം മാനേജ്മെന്റ്</li>
+<li>✅ ചാനൽ മാനേജ്മെന്റ്</li>
+<li>✅ പ്രൈസിംഗ്</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Parle-G</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     PARLE-G - MARKETING &amp; SALES                             │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  PRODUCT: Parle-G Biscuit                                   │
+│  &quot;G for Genius&quot;                                             │
+│                                                             │
+│  MARKETING MIX:                                             │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐       │
+│  │ Product │  │  Price  │  │ Place   │  │Promotion│       │
+│  │ (ഉൽപ്പന്നം)│  │ (വില)   │  │ (സ്ഥലം)  │  │(പ്രോമോഷൻ)│      │
+│  │         │  │         │  │         │  │         │       │
+│  │• Iconic │  │• ₹5 pack│  │• 7M+    │  │• &quot;G for │       │
+│  │  design │  │• ₹10 pack│  │  retail │  │  Genius&quot;│       │
+│  │• Taste  │  │• Affordable│ │  outlets│  │• Emotional│      │
+│  │  legacy │  │         │  │• Rural  │  │  connect│       │
+│  │         │  │         │  │  focus  │  │• Nostalgia│      │
+│  └─────────┘  └─────────┘  └─────────┘  └─────────┘       │
+│                                                             │
+│  SALES STRATEGY:                                            │
+│  • 7+ million retail outlets                                │
+│  • Strong rural distribution                                │
+│  • Affordable pricing (₹5 pack)                            │
+│  • Emotional branding (childhood memories)                  │
+│                                                             │
+│  VALUE ADDED:                                               │
+│  ✓ India&#x27;s largest selling biscuit                         │
+│  ✓ 400+ crore packets/year                                 │
+│  ✓ 150+ years of trust                                     │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Points</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>USP</td>
+<td>&quot;G for Genius&quot; – emotional connect</td>
+</tr>
+<tr>
+<td>Pricing</td>
+<td>Penetration pricing (low margin, high volume)</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Deepest reach in India</td>
+</tr>
+<tr>
+<td>Promotion</td>
+<td>Minimal advertising, strong WOM</td>
+</tr>
+</table></div>
+<hr>
+<div class="table-wrapper"><table>
+<tr>
+<th>5️⃣ Service</th>
+<th>സേവനം</th>
+</tr>
+</table></div>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Service എന്നാൽ, ഉൽപ്പന്നം വിൽക്കുന്നതിന് ശേഷം ഉപഭോക്താവിന് നൽകുന്ന എല്ലാ സേവനങ്ങളും. ഇൻസ്റ്റലേഷൻ, റിപ്പയർ, ട്രെയിനിംഗ്, കസ്റ്റമർ സപ്പോർട്ട്, വാറന്റി എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു.</p>
+</div>
+<ul>
+<li>പ്രവർത്തനങ്ങൾ</li>
+<li>✅ ഇൻസ്റ്റലേഷൻ (Installation)</li>
+<li>✅ റിപ്പയർ &amp; മെയിന്റനൻസ്</li>
+<li>✅ വാറന്റി സേവനം</li>
+<li>✅ കസ്റ്റമർ സപ്പോർട്ട്</li>
+<li>✅ ട്രെയിനിംഗ്</li>
+<li>✅ റീപ്ലേസ്മെന്റ്</li>
+</ul>
+<ul>
+<li>ഉദാഹരണം: Maruti Suzuki</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     MARUTI SUZUKI - SERVICE (AFTER-SALES)                   │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  PRE-SALES:                                                 │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐                    │
+│  │ Test    │  │ Finance │  │ Exchange│                    │
+│  │ Drive   │  │ Options │  │ Offer   │                    │
+│  │(ടെസ്റ്റ്  │  │(ഫിനാൻസ്) │  │(എക്സ്ചേഞ്ച്)│               │
+│  │ ഡ്രൈവ്)  │  │         │  │ ഓഫർ)   │                    │
+│  └─────────┘  └─────────┘  └─────────┘                    │
+│                                                             │
+│  SALES:                                                     │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐                    │
+│  │ Vehicle │  │ Insurance│  │ Registration│               │
+│  │ Delivery│  │         │  │         │                    │
+│  │(വാഹന    │  │(ഇൻഷുറൻസ്)│  │(രജിസ്ട്രേഷൻ)│               │
+│  │ ഡെലിവറി) │  │         │  │         │                    │
+│  └─────────┘  └─────────┘  └─────────┘                    │
+│                                                             │
+│  AFTER-SALES (SERVICE):                                     │
+│  ┌─────────┐  ┌─────────┐  ┌─────────┐  ┌─────────┐       │
+│  │ Service │  │ Genuine │  │ 24x7    │  │ Extended│       │
+│  │ Centres │  │ Parts   │  │ Roadside│  │ Warranty│       │
+│  │(സർവീസ്  │  │(യഥാർത്ഥ  │  │ Assistance│  │(വിപുലീകൃത│      │
+│  │ കേന്ദ്രങ്ങൾ)│  │ പാർട്ട്സ്)│  │(24x7 റോഡ്‌സൈഡ്)│ │ വാറന്റി)│    │
+│  └─────────┘  └─────────┘  └─────────┘  └─────────┘       │
+│                                                             │
+│  VALUE ADDED:                                               │
+│  ✓ 4,000+ service stations                                 │
+│  ✓ Same-day service                                        │
+│  ✓ Maruti Suzuki True Value (pre-owned)                    │
+│  ✓ Nexa Experience (premium service)                       │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Points</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Service Network</td>
+<td>4,000+ service stations</td>
+</tr>
+<tr>
+<td>Genuine Parts</td>
+<td>Maruti Genuine Parts (MGP)</td>
+</tr>
+<tr>
+<td>Digital</td>
+<td>Maruti Suzuki Rewards App</td>
+</tr>
+<tr>
+<td>Loyalty</td>
+<td>Service reminders, offers</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="154-support-activities-പനതണ-പരവർതതനങങൾ">1.5.4 Support Activities | പിന്തുണ പ്രവർത്തനങ്ങൾ</h3>
+<ul>
+<li>Support Activities Summary</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>പ്രവർത്തനം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Firm Infrastructure</td>
+<td>കമ്പനിയുടെ അടിസ്ഥാന സൗകര്യങ്ങൾ</td>
+<td>Tata Group-ന്റെ HQ, IT systems</td>
+</tr>
+<tr>
+<td>HR Management</td>
+<td>ജീവനക്കാരുടെ നിയമനം, പരിശീലനം</td>
+<td>Infosys Training Centre</td>
+</tr>
+<tr>
+<td>Technology Development</td>
+<td>R&amp;D, Innovation</td>
+<td>Asian Paints R&amp;D Lab</td>
+</tr>
+<tr>
+<td>Procurement</td>
+<td>അസംസ്കൃത വസ്തുക്കൾ വാങ്ങൽ</td>
+<td>Amul-ന്റെ Milk Procurement</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="155-value-chain-summary-table">1.5.5 Value Chain – Summary Table</h3>
+<div class="table-wrapper"><table>
+<tr>
+<th>പ്രവർത്തനം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം (Amul)</th>
+<th>മൂല്യം</th>
+</tr>
+<tr>
+<td>Inbound Logistics</td>
+<td>അസംസ്കൃത വസ്തു സ്വീകരണം</td>
+<td>Village milk collection</td>
+<td>Freshness</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>ഉൽപ്പാദനം</td>
+<td>Dairy processing</td>
+<td>Quality products</td>
+</tr>
+<tr>
+<td>Outbound Logistics</td>
+<td>ഉൽപ്പന്ന വിതരണം</td>
+<td>Cold chain distribution</td>
+<td>Availability</td>
+</tr>
+<tr>
+<td>Marketing &amp; Sales</td>
+<td>പരസ്യം, വിൽപ്പന</td>
+<td>&quot;Amul - Taste of India&quot;</td>
+<td>Brand trust</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>ശേഷ സേവനം</td>
+<td>Customer care, quality assurance</td>
+<td>Loyalty</td>
+</tr>
+</table></div>
+<ul>
+<li>പരീക്ഷാ പോയിന്റുകൾ</li>
+<li>⭐ Value Chain = Michael Porter (1985)</li>
+<li>⭐ 5 Primary + 4 Support Activities</li>
+<li>⭐ Goal: Value Addition at each stage</li>
+<li>⭐ Margin = Total Value - Total Cost</li>
+</ul>
+<hr>
+<h2 class="section-title" id="ഭഗ-16-marketing-mix">📖 ഭാഗം 1.6: Marketing Mix</h2>
+<p>മാർക്കറ്റിംഗ് മിക്സ് (4Ps)</p>
+<hr>
+<h3 class="subsection-title" id="161-marketing-mix-introduction">1.6.1 Marketing Mix – Introduction</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Marketing Mix എന്നാൽ, ഒരു ബിസിനസിന്റെ മാർക്കറ്റിംഗ് ലക്ഷ്യങ്ങൾ നേടാൻ ഉപയോഗിക്കുന്ന നിയന്ത്രിക്കാവുന്ന (Controllable) ഘടകങ്ങളുടെ ഒരു കൂട്ടമാണ്. 4Ps (Product, Price, Place, Promotion) ആണ് പ്രധാന ഘടകങ്ങൾ.</p>
+</div>
+<ul>
+<li>ആശയം</li>
+</ul>
+<p>Neil Borden ആണ് &quot;Marketing Mix&quot; എന്ന പദം ആദ്യമായി ഉപയോഗിച്ചത് (1964).</p>
+<p>Jerome McCarthy 4Ps ആക്കി ലളിതമാക്കി (1960).</p>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              MARKETING MIX (4Ps)                            │
+│                                                             │
+│                    ┌─────────┐                              │
+│                    │ PRODUCT │                              │
+│                    │(ഉൽപ്പന്നം)│                             │
+│                    └────┬────┘                              │
+│                         │                                   │
+│    ┌─────────┐    ┌─────┴─────┐    ┌─────────┐            │
+│    │  PRICE  │◄───┤  CUSTOMER ├───►│  PLACE  │            │
+│    │ (വില)   │    │  (ഉപഭോക്താവ്)│    │ (സ്ഥലം)  │            │
+│    └─────────┘    └─────┬─────┘    └─────────┘            │
+│                         │                                   │
+│                    ┌────┴────┐                              │
+│                    │PROMOTION│                              │
+│                    │(പ്രോമോഷൻ)│                              │
+│                    └─────────┘                              │
+│                                                             │
+│  &quot;The right Product, at the right Price,                    │
+│   in the right Place, with the right Promotion&quot;             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<h3 class="subsection-title" id="162-factors-affecting-marketing-mix">1.6.2 Factors Affecting Marketing Mix</h3>
+<p>മാർക്കറ്റിംഗ് മിക്സിനെ സ്വാധീനിക്കുന്ന ഘടകങ്ങൾ</p>
+<ul>
+<li>Factors Table</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Product-നെ സ്വാധീനിക്കുന്നു</th>
+<th>Price-നെ സ്വാധീനിക്കുന്നു</th>
+<th>Place-നെ സ്വാധീനിക്കുന്നു</th>
+<th>Promotion-നെ സ്വാധീനിക്കുന്നു</th>
+</tr>
+<tr>
+<td>Consumer</td>
+<td>Taste, Preference</td>
+<td>Purchasing Power</td>
+<td>Accessibility</td>
+<td>Media habits</td>
+</tr>
+<tr>
+<td>Competitor</td>
+<td>Features, Quality</td>
+<td>Competitive pricing</td>
+<td>Channel strategy</td>
+<td>Ad spend</td>
+</tr>
+<tr>
+<td>Company</td>
+<td>Resources, R&amp;D</td>
+<td>Cost structure</td>
+<td>Distribution network</td>
+<td>Budget</td>
+</tr>
+<tr>
+<td>Environment</td>
+<td>Technology, Law</td>
+<td>Inflation, Tax</td>
+<td>Infrastructure</td>
+<td>Regulations</td>
+</tr>
+<tr>
+<td>Product Stage</td>
+<td>New/Old product</td>
+<td>Skimming/Penetration</td>
+<td>Intensive/Selective</td>
+<td>Inform/Persuade</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="163-product-ഉൽപപനന">1.6.3 Product | ഉൽപ്പന്നം</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Product എന്നാൽ, ഉപഭോക്താവിന്റെ ആവശ്യം അല്ലെങ്കിൽ ആഗ്രഹം നിറവേറ്റാൻ കഴിയുന്ന എന്തും (Goods, Services, Ideas, Experiences).</p>
+</div>
+<ul>
+<li>Product Levels</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              PRODUCT LEVELS (Kotler)                        │
+│                                                             │
+│  LEVEL 5: POTENTIAL PRODUCT                                 │
+│           (സാധ്യതാ ഉൽപ്പന്നം)                                │
+│           &quot;What else can we offer?&quot;                         │
+│                                                             │
+│  LEVEL 4: AUGMENTED PRODUCT                                 │
+│           (വിപുലീകൃത ഉൽപ്പന്നം)                             │
+│           Warranty, Service, Delivery, Installation         │
+│                                                             │
+│  LEVEL 3: EXPECTED PRODUCT                                  │
+│           (പ്രതീക്ഷിക്കുന്ന ഉൽപ്പന്നം)                        │
+│           Quality, Features, Design                         │
+│                                                             │
+│  LEVEL 2: BASIC PRODUCT                                     │
+│           (അടിസ്ഥാന ഉൽപ്പന്നം)                              │
+│           Core features                                     │
+│                                                             │
+│  LEVEL 1: CORE BENEFIT                                      │
+│           (മൂല്യ പ്രയോജനം)                                  │
+│           &quot;What is the customer really buying?&quot;             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ഉദാഹരണം: iPhone (Apple India)</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Level</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Core Benefit</td>
+<td>Communication, Status, Connectivity</td>
+</tr>
+<tr>
+<td>Basic Product</td>
+<td>Smartphone with iOS</td>
+</tr>
+<tr>
+<td>Expected Product</td>
+<td>Camera, Battery, Design, Performance</td>
+</tr>
+<tr>
+<td>Augmented Product</td>
+<td>Apple Care, iCloud, App Store, AirPods compatibility</td>
+</tr>
+<tr>
+<td>Potential Product</td>
+<td>Future AR/VR features, Health monitoring</td>
+</tr>
+</table></div>
+<ul>
+<li>Product Decisions</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തീരുമാനം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Product Mix</td>
+<td>എല്ലാ ഉൽപ്പന്നങ്ങളുടെ കൂട്ടം</td>
+<td>HUL: Soap, Detergent, Shampoo, etc.</td>
+</tr>
+<tr>
+<td>Product Line</td>
+<td>ഒരേ വിഭാഗത്തിലെ ഉൽപ്പന്നങ്ങൾ</td>
+<td>HUL Soaps: Lux, Lifebuoy, Dove</td>
+</tr>
+<tr>
+<td>Product Item</td>
+<td>ഒരേ ഉൽപ്പന്നത്തിന്റെ വ്യത്യസ്ത രൂപങ്ങൾ</td>
+<td>Lux: Soap, Body Wash, Liquid</td>
+</tr>
+<tr>
+<td>Branding</td>
+<td>പേര്, ലോഗോ, ടാഗ്ലൈൻ</td>
+<td>&quot;Daag Acche Hain&quot; (Surf Excel)</td>
+</tr>
+<tr>
+<td>Packaging</td>
+<td>പാക്കേജിംഗ് രീതി</td>
+<td>Amul Butter – distinctive red &amp; white</td>
+</tr>
+<tr>
+<td>Labelling</td>
+<td>ലേബൽ വിവരങ്ങൾ</td>
+<td>FSSAI, MRP, Ingredients</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="164-price-വല">1.6.4 Price | വില</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Price എന്നാൽ, ഒരു ഉൽപ്പന്നത്തിനോ സേവനത്തിനോ ഉപഭോക്താവ് നൽകുന്ന തുക ആണ്. ഇത് ലാഭം, വിൽപ്പന, മത്സര സ്ഥാനം എന്നിവ നിർണയിക്കുന്നു.</p>
+</div>
+<ul>
+<li>Pricing Strategies</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              PRICING STRATEGIES                             │
+│                                                             │
+│  ┌─────────────────────────────────────────────────────┐   │
+│  │  HIGH PRICE                    LOW PRICE            │   │
+│  │  (ഉയർന്ന വില)                 (താഴ്ന്ന വില)        │   │
+│  │       │                            │                │   │
+│  │  ┌────┴────┐                  ┌────┴────┐          │   │
+│  │  │Skimming │                  │Penetration│          │   │
+│  │  │(സ്കിമ്മിംഗ്)│              │(പെനെട്രേഷൻ)│          │   │
+│  │  │         │                  │         │          │   │
+│  │  │• New    │                  │• New    │          │   │
+│  │  │  product│                  │  product│          │   │
+│  │  │• High   │                  │• Low    │          │   │
+│  │  │  margin │                  │  margin │          │   │
+│  │  │• Apple  │                  │• Jio    │          │   │
+│  │  │  iPhone │                  │  Launch │          │   │
+│  │  └─────────┘                  └─────────┘          │   │
+│  │                                                     │   │
+│  │  ┌─────────────────────────────────────────────┐   │   │
+│  │  │  OTHER STRATEGIES:                          │   │   │
+│  │  │  • Psychological (₹999, ₹499)               │   │   │
+│  │  │  • Bundle (Combo offers)                    │   │   │
+│  │  │  • Discount (Seasonal sales)                │   │   │
+│  │  │  • Competitive (Match competitor)           │   │   │
+│  │  │  • Value-based (Worth to customer)          │   │   │
+│  │  └─────────────────────────────────────────────┘   │   │
+│  └─────────────────────────────────────────────────────┘   │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Apple iPhone – Price Skimming</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Price Skimming</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>New iPhone: High price → Gradually reduce</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Brand loyalty, Innovation, Status symbol</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>iPhone 15 Pro Max: ₹1,59,900 (launch)</td>
+</tr>
+</table></div>
+<ol>
+<li>Jio – Penetration Pricing</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Penetration Pricing</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>Free/₹0 → Low price → Gradually increase</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Market capture, Network effect</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>400+ million subscribers in 7 years</td>
+</tr>
+</table></div>
+<ol>
+<li>Parle-G – Psychological Pricing</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Strategy</td>
+<td>Psychological Pricing</td>
+</tr>
+<tr>
+<td>Method</td>
+<td>₹5 pack (not ₹5.50 or ₹6)</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Affordable, Easy to remember</td>
+</tr>
+<tr>
+<td>Result</td>
+<td>India&#x27;s largest selling biscuit</td>
+</tr>
+</table></div>
+<ul>
+<li>Factors Affecting Price</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>സ്വാധീനം</th>
+</tr>
+<tr>
+<td>Cost</td>
+<td>ഉൽപ്പാദനച്ചെലവ്, വിതരണച്ചെലവ്</td>
+</tr>
+<tr>
+<td>Demand</td>
+<td>ആവശ്യം കൂടുമ്പോൾ വില കൂടും</td>
+</tr>
+<tr>
+<td>Competition</td>
+<td>മത്സര വില</td>
+</tr>
+<tr>
+<td>Objectives</td>
+<td>ലാഭം, വിപണി വിഹിതം, അഭിവൃദ്ധി</td>
+</tr>
+<tr>
+<td>Government</td>
+<td>GST, Price Control, MRP</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>ചാനൽ മാർജിൻ</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="165-place-സഥല-distribution">1.6.5 Place | സ്ഥലം (Distribution)</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Place എന്നാൽ, ഉൽപ്പന്നം ഉപഭോക്താവിന് എത്തിക്കുന്ന വിതരണ ചാനലും സ്ഥലവുമാണ്. &quot;Right product, at the right place, at the right time.&quot;</p>
+</div>
+<ul>
+<li>Distribution Channels</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│           DISTRIBUTION CHANNELS                             │
+│                                                             │
+│  ZERO LEVEL (Direct)                                        │
+│  Manufacturer ──────► Consumer                              │
+│  (നിർമ്മാതാവ്)        (ഉപഭോക്താവ്)                          │
+│  Example: Dell Direct, Amway, Amazon Direct                 │
+│                                                             │
+│  ONE LEVEL                                                  │
+│  Manufacturer ──► Retailer ──► Consumer                     │
+│  Example: Big Bazaar, Reliance Retail                       │
+│                                                             │
+│  TWO LEVEL (Most Common)                                    │
+│  Manufacturer ──► Wholesaler ──► Retailer ──► Consumer      │
+│  Example: Traditional FMCG distribution                     │
+│                                                             │
+│  THREE LEVEL                                                │
+│  Manufacturer ──► Agent ──► Wholesaler ──► Retailer ──► Consumer│
+│  Example: International brands                              │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>Amul – Extensive Distribution</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>10+ lakh retail outlets</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Direct + Distributor + Retailer</td>
+</tr>
+<tr>
+<td>Rural Reach</td>
+<td>Village shops, Kirana stores</td>
+</tr>
+<tr>
+<td>Urban Reach</td>
+<td>Supermarkets, Online (Amul Fresh)</td>
+</tr>
+</table></div>
+<ol>
+<li>Asian Paints – Selective Distribution</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>50,000+ dealers</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Exclusive dealers + Multi-brand</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>Colour consultancy at dealer points</td>
+</tr>
+<tr>
+<td>Online</td>
+<td>Asian Paints website + Apps</td>
+</tr>
+</table></div>
+<ol>
+<li>Zomato – Direct (Digital)</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Coverage</td>
+<td>500+ cities</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>App-based direct delivery</td>
+</tr>
+<tr>
+<td>Partners</td>
+<td>Restaurants (not retailers)</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>Aggregator platform</td>
+</tr>
+</table></div>
+<ul>
+<li>Distribution Strategies</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തന്ത്രം</th>
+<th>വിശദീകരണം</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Intensive</td>
+<td>എവിടെയും ലഭ്യം</td>
+<td>Parle-G, Coca-Cola</td>
+</tr>
+<tr>
+<td>Selective</td>
+<td>തിരഞ്ഞെടുത്ത ചാനലുകൾ</td>
+<td>Asian Paints, Electronics</td>
+</tr>
+<tr>
+<td>Exclusive</td>
+<td>ഒരേ ചാനൽ മാത്രം</td>
+<td>Luxury brands, Car dealerships</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="166-promotion-പരമഷൻ">1.6.6 Promotion | പ്രോമോഷൻ</h3>
+<div class="definition-box">
+<p>Definition Box</p>
+<p>Promotion എന്നാൽ, ഉൽപ്പന്നത്തെ ഉപഭോക്താവിന് അറിയിക്കുകയും വാങ്ങാൻ പ്രേരിപ്പിക്കുകയും ചെയ്യുന്ന എല്ലാ കമ്മ്യൂണിക്കേഷൻ പ്രവർത്തനങ്ങളും.</p>
+</div>
+<ul>
+<li>Promotion Mix</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│              PROMOTION MIX (5 Elements)                     │
+│                                                             │
+│         ┌─────────────────────────┐                         │
+│         │     ADVERTISING         │                         │
+│         │     (പരസ്യം)            │                         │
+│         │  • TV, Radio, Print     │                         │
+│         │  • Digital, Outdoor     │                         │
+│         │  • Paid, Non-personal   │                         │
+│         └─────────────────────────┘                         │
+│                                                             │
+│    ┌─────────────┐        ┌─────────────┐                  │
+│    │  SALES      │        │   PUBLIC    │                  │
+│    │  PROMOTION  │        │  RELATIONS  │                  │
+│    │ (വിൽപ്പന    │        │ (പബ്ലിക്    │                  │
+│    │  പ്രോത്സാഹനം)│       │  റിലേഷൻസ്)  │                  │
+│    │ • Discounts │        │ • Press     │                  │
+│    │ • Coupons   │        │   Releases  │                  │
+│    │ • Contests  │        │ • Events    │                  │
+│    │ • Freebies  │        │ • Sponsorship│                 │
+│    └─────────────┘        └─────────────┘                  │
+│                                                             │
+│    ┌─────────────┐        ┌─────────────┐                  │
+│    │  PERSONAL   │        │  DIRECT     │                  │
+│    │  SELLING    │        │  MARKETING  │                  │
+│    │ (വ്യക്തിഗത  │        │ (നേരിട്ടുള്ള │                  │
+│    │  വിൽപ്പന)   │        │  മാർക്കറ്റിംഗ്)│                 │
+│    │ • Face-to-face│      │ • Email     │                  │
+│    │ • Sales Team  │      │ • SMS       │                  │
+│    │ • Relationship│      │ • WhatsApp  │                  │
+│    └─────────────┘        └─────────────┘                  │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ഉദാഹരണങ്ങൾ</li>
+</ul>
+<ol>
+<li>HUL – Integrated Promotion</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>Element</th>
+<th>Campaign</th>
+<th>Platform</th>
+</tr>
+<tr>
+<td>Advertising</td>
+<td>&quot;Daag Acche Hain&quot; (Surf Excel)</td>
+<td>TV, Digital, Print</td>
+</tr>
+<tr>
+<td>Sales Promotion</td>
+<td>Buy 2 Get 1 Free</td>
+<td>Retail stores</td>
+</tr>
+<tr>
+<td>Public Relations</td>
+<td>HUL Foundation activities</td>
+<td>Media, Events</td>
+</tr>
+<tr>
+<td>Personal Selling</td>
+<td>Rural sales team</td>
+<td>Villages</td>
+</tr>
+<tr>
+<td>Direct Marketing</td>
+<td>HUL ShopX App</td>
+<td>Mobile</td>
+</tr>
+</table></div>
+<ol>
+<li>Jio – Digital-First Promotion</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>Element</th>
+<th>Campaign</th>
+<th>Platform</th>
+</tr>
+<tr>
+<td>Advertising</td>
+<td>&quot;Jio Digital Life&quot;</td>
+<td>TV, YouTube, Social</td>
+</tr>
+<tr>
+<td>Sales Promotion</td>
+<td>Free data for 3 months</td>
+<td>App</td>
+</tr>
+<tr>
+<td>Public Relations</td>
+<td>Reliance AGM (Mukesh Ambani)</td>
+<td>Live streaming</td>
+</tr>
+<tr>
+<td>Personal Selling</td>
+<td>Jio retailers</td>
+<td>Physical stores</td>
+</tr>
+<tr>
+<td>Direct Marketing</td>
+<td>Jio SIM delivery</td>
+<td>Door-to-door</td>
+</tr>
+</table></div>
+<ol>
+<li>Amul – Topical Advertising</li>
+</ol>
+<div class="table-wrapper"><table>
+<tr>
+<th>Element</th>
+<th>Campaign</th>
+<th>Platform</th>
+</tr>
+<tr>
+<td>Advertising</td>
+<td>Amul Girl topical ads</td>
+<td>Outdoor, Print, Social</td>
+</tr>
+<tr>
+<td>Sales Promotion</td>
+<td>Festival offers</td>
+<td>Retail</td>
+</tr>
+<tr>
+<td>Public Relations</td>
+<td>White Revolution story</td>
+<td>Media</td>
+</tr>
+<tr>
+<td>Personal Selling</td>
+<td>Distribution network</td>
+<td>Field sales</td>
+</tr>
+<tr>
+<td>Direct Marketing</td>
+<td>Amul Parlours</td>
+<td>Direct outlets</td>
+</tr>
+</table></div>
+<ul>
+<li>Promotion Strategies Comparison</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>തന്ത്രം</th>
+<th>ചെലവ്</th>
+<th>REACH</th>
+<th>Targeting</th>
+<th>ഉദാഹരണം</th>
+</tr>
+<tr>
+<td>Advertising</td>
+<td>ഉയർന്നത്</td>
+<td>വലുത്</td>
+<td>കുറവ്</td>
+<td>TV Ad</td>
+</tr>
+<tr>
+<td>Sales Promotion</td>
+<td>മധ്യം</td>
+<td>മധ്യം</td>
+<td>മധ്യം</td>
+<td>Discount</td>
+</tr>
+<tr>
+<td>PR</td>
+<td>കുറവ്</td>
+<td>വലുത്</td>
+<td>കുറവ്</td>
+<td>Press Release</td>
+</tr>
+<tr>
+<td>Personal Selling</td>
+<td>ഉയർന്നത്</td>
+<td>കുറവ്</td>
+<td>കൂടുതൽ</td>
+<td>B2B Sales</td>
+</tr>
+<tr>
+<td>Direct Marketing</td>
+<td>മധ്യം</td>
+<td>മധ്യം</td>
+<td>കൂടുതൽ</td>
+<td>Email</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="167-marketing-mix-real-company-examples">1.6.7 Marketing Mix – Real Company Examples</h3>
+<ul>
+<li>Comparison Table</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Company</th>
+<th>Product</th>
+<th>Price</th>
+<th>Place</th>
+<th>Promotion</th>
+</tr>
+<tr>
+<td>Amul</td>
+<td>Dairy products (butter, milk, ice cream)</td>
+<td>Affordable (₹5-₹500)</td>
+<td>10L+ outlets, rural focus</td>
+<td>Amul Girl, topical ads</td>
+</tr>
+<tr>
+<td>Tata</td>
+<td>Cars, Steel, Tea, Salt</td>
+<td>Premium to Affordable</td>
+<td>Pan-India, Global</td>
+<td>&quot;Leadership with Trust&quot;</td>
+</tr>
+<tr>
+<td>Reliance Jio</td>
+<td>Telecom, Digital services</td>
+<td>Low (penetration)</td>
+<td>Digital-first, 400M+ users</td>
+<td>&quot;Jio Digital Life&quot;, free offers</td>
+</tr>
+<tr>
+<td>Asian Paints</td>
+<td>Paints, Home décor</td>
+<td>Mid to Premium</td>
+<td>50K+ dealers, colour consultancy</td>
+<td>&quot;Har Ghar Kuch Kehta Hai&quot;</td>
+</tr>
+<tr>
+<td>Parle</td>
+<td>Biscuits, Snacks</td>
+<td>Very low (₹5 pack)</td>
+<td>7M+ outlets, deepest reach</td>
+<td>Emotional, nostalgia</td>
+</tr>
+<tr>
+<td>ITC</td>
+<td>Cigarettes, FMCG, Hotels</td>
+<td>Various</td>
+<td>Extensive, urban-rural</td>
+<td>&quot;Responsible Luxury&quot;</td>
+</tr>
+<tr>
+<td>HUL</td>
+<td>Soaps, Detergents, Foods</td>
+<td>Various</td>
+<td>8M+ outlets</td>
+<td>&quot;Daag Acche Hain&quot;</td>
+</tr>
+<tr>
+<td>Flipkart</td>
+<td>E-commerce platform</td>
+<td>Competitive, discounts</td>
+<td>Online, 20K+ pincodes</td>
+<td>Big Billion Days</td>
+</tr>
+<tr>
+<td>Zomato</td>
+<td>Food delivery</td>
+<td>Commission + Delivery fee</td>
+<td>App-based, 500+ cities</td>
+<td>Social media, memes</td>
+</tr>
+<tr>
+<td>Swiggy</td>
+<td>Food delivery</td>
+<td>Commission + Delivery fee</td>
+<td>App-based, 500+ cities</td>
+<td>&quot;Aapke liye kuch bhi&quot;</td>
+</tr>
+</table></div>
+<hr>
+<h3 class="subsection-title" id="168-marketing-mix-key-points-summary">1.6.8 Marketing Mix – Key Points Summary</h3>
+<ul>
+<li>Key Points</li>
+<li>⭐ 4Ps = Product, Price, Place, Promotion</li>
+<li>⭐ Coined by: Neil Borden; Simplified by Jerome McCarthy</li>
+<li>⭐ Extended to 7Ps: + People, Process, Physical Evidence (Services)</li>
+<li>⭐ All elements are INTERCONNECTED</li>
+<li>⭐ Must align with Target Market</li>
+</ul>
+<hr>
+<h2 class="section-title" id="ഭഗ-17-field-study-case-study">📖 ഭാഗം 1.7: Field Study &amp; Case Study</h2>
+<p>ഫീൽഡ് സ്റ്റഡി &amp; കേസ് സ്റ്റഡി</p>
+<hr>
+<h3 class="subsection-title" id="171-case-study-1-marketing-concept">1.7.1 Case Study 1: Marketing Concept</h3>
+<p>കേസ്: Amul – The Taste of India</p>
+<ul>
+<li>Background</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Established</td>
+<td>1946 (by Verghese Kurien)</td>
+</tr>
+<tr>
+<td>Type</td>
+<td>Dairy Cooperative</td>
+</tr>
+<tr>
+<td>Headquarters</td>
+<td>Anand, Gujarat</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>₹61,000+ Crore (2024)</td>
+</tr>
+<tr>
+<td>Farmers</td>
+<td>36+ lakh member farmers</td>
+</tr>
+</table></div>
+<ul>
+<li>Marketing Concept Applied</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     AMUL - MARKETING CONCEPT APPLICATION                    │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  1. CUSTOMER NEED IDENTIFICATION                            │
+│     • India&#x27;s growing population needed milk &amp; dairy       │
+│     • Rural farmers needed fair price for milk             │
+│                                                             │
+│  2. PRODUCT DEVELOPMENT                                     │
+│     • Milk, Butter, Cheese, Ice Cream, Chocolate           │
+│     • Product for every segment (₹5 to ₹500)               │
+│                                                             │
+│  3. PRICING STRATEGY                                        │
+│     • Affordable pricing (penetration)                     │
+│     • Value for money positioning                          │
+│                                                             │
+│  4. DISTRIBUTION                                            │
+│     • Deepest reach in India                               │
+│     • Rural &amp; Urban both covered                           │
+│                                                             │
+│  5. PROMOTION                                               │
+│     • Amul Girl mascot (since 1966)                        │
+│     • Topical advertising (current events)                 │
+│     • &quot;Utterly Butterly Delicious&quot;                         │
+│                                                             │
+│  RESULT: India&#x27;s largest food brand                        │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Success Factors</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Cooperative Model</td>
+<td>Farmers = Owners; Fair price guaranteed</td>
+</tr>
+<tr>
+<td>White Revolution</td>
+<td>Made India largest milk producer</td>
+</tr>
+<tr>
+<td>Brand Mascot</td>
+<td>Amul Girl = Cultural icon</td>
+</tr>
+<tr>
+<td>Topical Ads</td>
+<td>Daily relevance; Free media coverage</td>
+</tr>
+<tr>
+<td>Product Innovation</td>
+<td>Amul Kool, Amul Cheese, Amul Ice Cream</td>
+</tr>
+<tr>
+<td>Rural Reach</td>
+<td>Even smallest village has Amul</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Customer + Society + Profit = Triple bottom line</li>
+<li>⭐ Cooperative model = Sustainable competitive advantage</li>
+<li>⭐ Consistent branding over 50+ years</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="172-case-study-2-changing-orientations-in-marketin">1.7.2 Case Study 2: Changing Orientations in Marketing</h3>
+<p>കേസ്: Tata Group – From Product to Purpose</p>
+<ul>
+<li>Evolution Timeline</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     TATA GROUP - MARKETING EVOLUTION                        │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STAGE 1: PRODUCTION ORIENTATION (1868-1950)               │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Steel, Textiles, Hotels               │               │
+│  │ • &quot;We make it, you buy it&quot;              │               │
+│  │ • Focus: Volume, Quality                │               │
+│  └─────────────────────────────────────────┘               │
+│                      ↓                                      │
+│  STAGE 2: SALES ORIENTATION (1950-1980)                    │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Tata Motors, Tata Steel expansion     │               │
+│  │ • &quot;Sell what we make&quot;                   │               │
+│  │ • Focus: Distribution, Sales team       │               │
+│  └─────────────────────────────────────────┘               │
+│                      ↓                                      │
+│  STAGE 3: MARKETING ORIENTATION (1980-2000)                │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Customer segmentation                 │               │
+│  │ • &quot;Make what customer wants&quot;            │               │
+│  │ • Focus: Customer satisfaction          │               │
+│  └─────────────────────────────────────────┘               │
+│                      ↓                                      │
+│  STAGE 4: SOCIETAL MARKETING (2000-Present)                │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Tata Sustainability, CSR              │               │
+│  │ • &quot;Leadership with Trust&quot;               │               │
+│  │ • Focus: Society + Customer + Profit    │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Key Examples</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Company</th>
+<th>Orientation</th>
+<th>Strategy</th>
+</tr>
+<tr>
+<td>Tata Steel</td>
+<td>Societal</td>
+<td>Green steel, Carbon neutral target</td>
+</tr>
+<tr>
+<td>Tata Motors</td>
+<td>Customer</td>
+<td>Electric vehicles (Nexon EV)</td>
+</tr>
+<tr>
+<td>Tata Tea</td>
+<td>Societal</td>
+<td>&quot;Jaago Re&quot; – Voting awareness</td>
+</tr>
+<tr>
+<td>Tata Power</td>
+<td>Environmental</td>
+<td>Renewable energy focus</td>
+</tr>
+<tr>
+<td>Tata Consultancy</td>
+<td>Customer</td>
+<td>Digital transformation services</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Evolution is continuous</li>
+<li>⭐ Purpose-driven brands last longer</li>
+<li>⭐ Trust is Tata&#x27;s biggest asset</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="173-case-study-3-success-stories-of-marketing-stra">1.7.3 Case Study 3: Success Stories of Marketing Strategies</h3>
+<p>കേസ്: Reliance Jio – Disruptive Marketing</p>
+<ul>
+<li>Background</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Launched</td>
+<td>September 5, 2016</td>
+</tr>
+<tr>
+<td>Founder</td>
+<td>Mukesh Ambani</td>
+</tr>
+<tr>
+<td>Investment</td>
+<td>₹2.5 lakh crore</td>
+</tr>
+<tr>
+<td>Subscribers</td>
+<td>450+ million (2024)</td>
+</tr>
+<tr>
+<td>Market Share</td>
+<td>40%+ of Indian telecom</td>
+</tr>
+</table></div>
+<ul>
+<li>Marketing Strategy</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     JIO - DISRUPTIVE MARKETING STRATEGY                     │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STRATEGY 1: FREE OFFER (Penetration Pricing)              │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Free voice calls (lifetime)           │               │
+│  │ • Free 4G data (first 3-6 months)       │               │
+│  │ • Free Jio apps (JioTV, JioCinema)      │               │
+│  │ • Free JioPhone (₹1500 refundable)      │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  STRATEGY 2: DIGITAL ECOSYSTEM                              │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • JioMart (e-commerce)                  │               │
+│  │ • JioCinema (entertainment)             │               │
+│  │ • JioSaavn (music)                      │               │
+│  │ • JioFiber (broadband)                  │               │
+│  │ • JioPayments (finance)                 │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  STRATEGY 3: INFRASTRUCTURE                                 │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • 4G towers across India                │               │
+│  │ • Fibre optic network                   │               │
+│  │ • Pan-India spectrum                    │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  RESULT:                                                    │
+│  • 450M+ subscribers in 7 years                            │
+│  • Forced competitors to reduce prices                     │
+│  • Digital revolution in India                             │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Impact Analysis</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Jio-ന് മുമ്പ്</th>
+<th>Jio-ന് ശേഷം</th>
+</tr>
+<tr>
+<td>Data Price</td>
+<td>₹250/GB</td>
+<td>₹10-15/GB</td>
+</tr>
+<tr>
+<td>Voice Calls</td>
+<td>₹1/minute</td>
+<td>Free</td>
+</tr>
+<tr>
+<td>Internet Users</td>
+<td>300 million</td>
+<td>800+ million</td>
+</tr>
+<tr>
+<td>Digital Payments</td>
+<td>Limited</td>
+<td>UPI revolution</td>
+</tr>
+<tr>
+<td>Competitors</td>
+<td>Profitable</td>
+<td>Merged/Bankrupt</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Disruption requires massive investment</li>
+<li>⭐ Ecosystem approach &gt; Single product</li>
+<li>⭐ Customer acquisition before monetization</li>
+<li>⭐ Technology as competitive advantage</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="174-case-study-4-corporate-marketing-strategies">1.7.4 Case Study 4: Corporate Marketing Strategies</h3>
+<p>കേസ്: Asian Paints – Market Leader Strategy</p>
+<ul>
+<li>Background</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Founded</td>
+<td>1942</td>
+</tr>
+<tr>
+<td>Headquarters</td>
+<td>Mumbai</td>
+</tr>
+<tr>
+<td>Market Share</td>
+<td>50%+ in decorative paints</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>₹30,000+ Crore</td>
+</tr>
+<tr>
+<td>Global Presence</td>
+<td>15+ countries</td>
+</tr>
+</table></div>
+<ul>
+<li>Marketing Strategies</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     ASIAN PAINTS - MARKETING STRATEGIES                     │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  STRATEGY 1: PRODUCT INNOVATION                             │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Royale (premium emulsion)             │               │
+│  │ • Apcolite (durable)                    │               │
+│  │ • Utsav (economy)                       │               │
+│  │ • SmartCare (waterproofing)             │               │
+│  │ • Colour Catalogue (1800+ shades)       │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  STRATEGY 2: DISTRIBUTION EXCELLENCE                        │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • 50,000+ dealer network                │               │
+│  │ • Colour consultancy at dealers         │               │
+│  │ • Home solutions stores                 │               │
+│  │ • E-commerce (AsianPaints.com)          │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  STRATEGY 3: BRAND BUILDING                                 │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • &quot;Har Ghar Kuch Kehta Hai&quot;             │               │
+│  │ • Celebrity endorsements                │               │
+│  │ • Festival campaigns (Diwali, Onam)     │               │
+│  │ • Digital colour selection tool         │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  STRATEGY 4: CUSTOMER SERVICE                               │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Safe Painting Service                 │               │
+│  │ • Warranty on painting                  │               │
+│  │ • Colour Visualizer App                 │               │
+│  │ • Home décor consultancy                │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>Success Factors</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Product Range</td>
+<td>Every segment covered (economy to luxury)</td>
+</tr>
+<tr>
+<td>Dealer Loyalty</td>
+<td>Long-term relationships, credit support</td>
+</tr>
+<tr>
+<td>Colour Innovation</td>
+<td>1800+ shades, custom matching</td>
+</tr>
+<tr>
+<td>Service Integration</td>
+<td>Paint + Painter + Warranty</td>
+</tr>
+<tr>
+<td>Brand Trust</td>
+<td>80+ years of consistent quality</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Distribution is key in FMCG</li>
+<li>⭐ Product innovation beats price competition</li>
+<li>⭐ Service integration creates differentiation</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="175-case-study-5-marketing-in-changing-society">1.7.5 Case Study 5: Marketing in Changing Society</h3>
+<p>കേസ്: ITC – Sustainable Marketing</p>
+<ul>
+<li>Background</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Founded</td>
+<td>1910</td>
+</tr>
+<tr>
+<td>Headquarters</td>
+<td>Kolkata</td>
+</tr>
+<tr>
+<td>Diversified</td>
+<td>FMCG, Hotels, Paper, Agri, IT</td>
+</tr>
+<tr>
+<td>Revenue</td>
+<td>₹70,000+ Crore</td>
+</tr>
+<tr>
+<td>Sustainability Goal</td>
+<td>Carbon positive, Water positive, Solid waste recycling</td>
+</tr>
+</table></div>
+<ul>
+<li>Sustainable Marketing Strategies</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────┐
+│     ITC - SUSTAINABLE MARKETING                             │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  INITIATIVE 1: ENVIRONMENT                                  │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Carbon Positive (since 2004)          │               │
+│  │ • Water Positive (since 2001)           │               │
+│  │ • Solid Waste Recycling Positive        │               │
+│  │ • 100% renewable energy in factories    │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  INITIATIVE 2: SOCIAL                                       │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • e-Choupal (4M+ farmers connected)     │               │
+│  │ • ITC Rural Development Program         │               │
+│  │ • Women empowerment (6 lakh+ women)     │               │
+│  │ • Primary education support             │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  INITIATIVE 3: PRODUCT INNOVATION                           │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • Paperkraft (recycled paper)           │               │
+│  │ • Sunfeast Farmlite (healthy biscuits)  │               │
+│  │ • Fiama (natural ingredients)           │               │
+│  │ • Eco-friendly packaging                │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+│  INITIATIVE 4: BRAND COMMUNICATION                          │
+│  ┌─────────────────────────────────────────┐               │
+│  │ • &quot;Responsible Luxury&quot;                  │               │
+│  │ • Sustainability reports                │               │
+│  │ • Green certification                   │               │
+│  │ • Consumer awareness campaigns          │               │
+│  └─────────────────────────────────────────┘               │
+│                                                             │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<ul>
+<li>ITC Brands &amp; Marketing</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Brand</th>
+<th>Category</th>
+<th>Marketing Strategy</th>
+</tr>
+<tr>
+<td>Aashirvaad</td>
+<td>Atta, Salt</td>
+<td>&quot;Healthy living&quot;, rural reach</td>
+</tr>
+<tr>
+<td>Sunfeast</td>
+<td>Biscuits</td>
+<td>&quot;Spread the smile&quot;, youth focus</td>
+</tr>
+<tr>
+<td>Bingo!</td>
+<td>Snacks</td>
+<td>Fun, quirky, digital-first</td>
+</tr>
+<tr>
+<td>Classmate</td>
+<td>Stationery</td>
+<td>&quot;Education for All&quot;, youth</td>
+</tr>
+<tr>
+<td>Fiama</td>
+<td>Personal Care</td>
+<td>&quot;Natural&quot;, premium positioning</td>
+</tr>
+<tr>
+<td>Paperkraft</td>
+<td>Paper</td>
+<td>Eco-friendly, corporate</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Sustainability is not cost, it&#x27;s investment</li>
+<li>⭐ Rural connect through e-Choupal = Competitive advantage</li>
+<li>⭐ Responsible Luxury = Premium + Purpose</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="176-additional-case-flipkart-e-commerce-marketing">1.7.6 Additional Case: Flipkart – E-commerce Marketing</h3>
+<ul>
+<li>Background</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>വിശദീകരണം</th>
+</tr>
+<tr>
+<td>Founded</td>
+<td>2007 (Sachin &amp; Binny Bansal)</td>
+</tr>
+<tr>
+<td>Acquired by</td>
+<td>Walmart (2018) – 16 billion</td>
+</tr>
+<tr>
+<td>Market Share</td>
+<td>30%+ of Indian e-commerce</td>
+</tr>
+<tr>
+<td>Categories</td>
+<td>80+ million products</td>
+</tr>
+<tr>
+<td>Sellers</td>
+<td>10+ lakh sellers</td>
+</tr>
+</table></div>
+<ul>
+<li>Marketing Strategies</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Strategy</th>
+<th>Implementation</th>
+<th>Result</th>
+</tr>
+<tr>
+<td>Big Billion Days</td>
+<td>Annual sale (October)</td>
+<td>Record sales, customer acquisition</td>
+</tr>
+<tr>
+<td>Cash on Delivery</td>
+<td>Payment option</td>
+<td>Trust building in India</td>
+</tr>
+<tr>
+<td>Easy Returns</td>
+<td>No-questions-asked</td>
+<td>Customer confidence</td>
+</tr>
+<tr>
+<td>Flipkart Plus</td>
+<td>Loyalty program</td>
+<td>Repeat purchases</td>
+</tr>
+<tr>
+<td>Vernacular</td>
+<td>Regional language support</td>
+<td>Tier 2/3 city expansion</td>
+</tr>
+<tr>
+<td>Video Commerce</td>
+<td>Flipkart Video</td>
+<td>Engagement, time spent</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Trust is biggest barrier in e-commerce</li>
+<li>⭐ COD + Easy Returns = Indian market fit</li>
+<li>⭐ Vernacular = Next billion users</li>
+</ul>
+<hr>
+<h3 class="subsection-title" id="177-additional-case-zomatoswiggy-food-tech-marketi">1.7.7 Additional Case: Zomato/Swiggy – Food Tech Marketing</h3>
+<ul>
+<li>Comparison</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>ഘടകം</th>
+<th>Zomato</th>
+<th>Swiggy</th>
+</tr>
+<tr>
+<td>Founded</td>
+<td>2008</td>
+<td>2014</td>
+</tr>
+<tr>
+<td>Tagline</td>
+<td>&quot;Better Food for More People&quot;</td>
+<td>&quot;Aapke liye kuch bhi&quot;</td>
+</tr>
+<tr>
+<td>Marketing</td>
+<td>Social media, memes</td>
+<td>Emotional, service-focused</td>
+</tr>
+<tr>
+<td>Innovation</td>
+<td>Zomato Gold, Dining Out</td>
+<td>Swiggy Instamart, Genie</td>
+</tr>
+<tr>
+<td>IPO</td>
+<td>2021 (₹9,375 Cr)</td>
+<td>Planned</td>
+</tr>
+</table></div>
+<ul>
+<li>Common Strategies</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Strategy</th>
+<th>Zomato</th>
+<th>Swiggy</th>
+</tr>
+<tr>
+<td>Discounting</td>
+<td>First order free, 50% off</td>
+<td>Similar offers</td>
+</tr>
+<tr>
+<td>Loyalty</td>
+<td>Zomato Gold membership</td>
+<td>Swiggy One</td>
+</tr>
+<tr>
+<td>Quick Commerce</td>
+<td>Zomato Instant</td>
+<td>Swiggy Instamart</td>
+</tr>
+<tr>
+<td>Hyperlocal</td>
+<td>10-min delivery</td>
+<td>10-min delivery</td>
+</tr>
+<tr>
+<td>Vernacular</td>
+<td>Regional language apps</td>
+<td>Regional language apps</td>
+</tr>
+</table></div>
+<ul>
+<li>Learning Points</li>
+<li>⭐ Customer acquisition cost is high; retention is key</li>
+<li>⭐ Quick commerce is next battleground</li>
+<li>⭐ Delivery partner welfare = Brand image</li>
+</ul>
+<hr>
+<ul>
+<li>MCQs – Marketing Management Module 1</li>
+</ul>
+<p>Multiple Choice Questions with Answers</p>
+<ol>
+<li>Marketing Concept</li>
+</ol>
+<p>Q1. &quot;Marketing is the delivery of a standard of living to society&quot; – Who said this?</p>
+<ul>
+<li>(a) Philip Kotler</li>
+<li>(b) Paul Mazur ✅</li>
+<li>(c) Peter Drucker</li>
+<li>(d) Jerome McCarthy</li>
+</ul>
+<p>Q2. Which is NOT a feature of Marketing?</p>
+<ul>
+<li>(a) Customer-centric</li>
+<li>(b) Profit motive</li>
+<li>(c) One-time transaction ✅</li>
+<li>(d) Integrated process</li>
+</ul>
+<p>Q3. Marketing 1.0 is focused on:</p>
+<ul>
+<li>(a) Customer needs</li>
+<li>(b) Product ✅</li>
+<li>(c) Values</li>
+<li>(d) Digital</li>
+</ul>
+<p>Q4. Marketing 3.0 focuses on:</p>
+<ul>
+<li>(a) Product</li>
+<li>(b) Customer</li>
+<li>(c) Values ✅</li>
+<li>(d) Digital</li>
+</ul>
+<p>Q5. Marketing 5.0 is about:</p>
+<ul>
+<li>(a) Product-centric</li>
+<li>(b) Technology for Humanity ✅</li>
+<li>(c) Digital-only</li>
+<li>(d) Mass production</li>
+</ul>
+<hr>
+<ol>
+<li>Marketing Environment</li>
+</ol>
+<p>Q6. PESTEL stands for:</p>
+<ul>
+<li>(a) Product, Economic, Social, Technology, Environment, Legal</li>
+<li>(b) Political, Economic, Social, Technological, Environmental, Legal ✅</li>
+<li>(c) Price, Economic, Social, Technology, Environment, Law</li>
+<li>(d) Political, Environment, Social, Technology, Education, Legal</li>
+</ul>
+<p>Q7. Which is a Micro Environment factor?</p>
+<ul>
+<li>(a) GDP Growth</li>
+<li>(b) Competitors ✅</li>
+<li>(c) Inflation</li>
+<li>(d) Technology</li>
+</ul>
+<p>Q8. GST is an example of:</p>
+<ul>
+<li>(a) Social factor</li>
+<li>(b) Political/Legal factor ✅</li>
+<li>(c) Economic factor</li>
+<li>(d) Technological factor</li>
+</ul>
+<p>Q9. Competitors are part of:</p>
+<ul>
+<li>(a) Macro Environment</li>
+<li>(b) Micro Environment ✅</li>
+<li>(c) Internal Environment</li>
+<li>(d) Global Environment</li>
+</ul>
+<p>Q10. Jio&#x27;s 4G launch is an example of:</p>
+<ul>
+<li>(a) Political factor</li>
+<li>(b) Economic factor</li>
+<li>(c) Technological factor ✅</li>
+<li>(d) Legal factor</li>
+</ul>
+<hr>
+<ol>
+<li>Modern Marketing Concepts</li>
+</ol>
+<p>Q11. Demarketing aims to:</p>
+<ul>
+<li>(a) Increase demand</li>
+<li>(b) Decrease demand ✅</li>
+<li>(c) Maintain demand</li>
+<li>(d) Create demand</li>
+</ul>
+<p>Q12. Remarketing targets:</p>
+<ul>
+<li>(a) New customers</li>
+<li>(b) Customers who visited but didn&#x27;t buy ✅</li>
+<li>(c) Loyal customers</li>
+<li>(d) Competitor&#x27;s customers</li>
+</ul>
+<p>Q13. Guerrilla Marketing is characterized by:</p>
+<ul>
+<li>(a) High budget</li>
+<li>(b) Traditional media</li>
+<li>(c) Low budget, creative, unexpected ✅</li>
+<li>(d) Long-term campaigns</li>
+</ul>
+<p>Q14. Ambush Marketing involves:</p>
+<ul>
+<li>(a) Official sponsorship</li>
+<li>(b) Unofficial association with event ✅</li>
+<li>(c) Direct advertising</li>
+<li>(d) Product placement</li>
+</ul>
+<p>Q15. Cause-Related Marketing connects:</p>
+<ul>
+<li>(a) Product + Price</li>
+<li>(b) Business + Social Cause ✅</li>
+<li>(c) Place + Promotion</li>
+<li>(d) Company + Competitor</li>
+</ul>
+<hr>
+<ol>
+<li>Value Chain</li>
+</ol>
+<p>Q16. Value Chain concept was introduced by:</p>
+<ul>
+<li>(a) Philip Kotler</li>
+<li>(b) Michael Porter ✅</li>
+<li>(c) Peter Drucker</li>
+<li>(d) Adam Smith</li>
+</ul>
+<p>Q17. How many Primary Activities are there in Value Chain?</p>
+<ul>
+<li>(a) 4</li>
+<li>(b) 5 ✅</li>
+<li>(c) 6</li>
+<li>(d) 7</li>
+</ul>
+<p>Q18. Which is NOT a Primary Activity?</p>
+<ul>
+<li>(a) Inbound Logistics</li>
+<li>(b) Operations</li>
+<li>(c) Human Resource Management ✅</li>
+<li>(d) Marketing &amp; Sales</li>
+</ul>
+<p>Q19. Inbound Logistics involves:</p>
+<ul>
+<li>(a) Delivering to customer</li>
+<li>(b) Receiving raw materials ✅</li>
+<li>(c) Manufacturing</li>
+<li>(d) After-sales service</li>
+</ul>
+<p>Q20. Service in Value Chain refers to:</p>
+<ul>
+<li>(a) Customer service only</li>
+<li>(b) Post-sale activities ✅</li>
+<li>(c) Pre-sale activities</li>
+<li>(d) Manufacturing service</li>
+</ul>
+<hr>
+<ol>
+<li>Marketing Mix (4Ps)</li>
+</ol>
+<p>Q21. The 4Ps of Marketing Mix are:</p>
+<ul>
+<li>(a) Product, Price, People, Promotion</li>
+<li>(b) Product, Price, Place, Promotion ✅</li>
+<li>(c) Product, Price, Process, Physical Evidence</li>
+<li>(d) Product, Price, Packaging, Positioning</li>
+</ul>
+<p>Q22. Who simplified Marketing Mix to 4Ps?</p>
+<ul>
+<li>(a) Neil Borden</li>
+<li>(b) Jerome McCarthy ✅</li>
+<li>(c) Philip Kotler</li>
+<li>(d) Michael Porter</li>
+</ul>
+<p>Q23. Penetration Pricing means:</p>
+<ul>
+<li>(a) High initial price</li>
+<li>(b) Low initial price to capture market ✅</li>
+<li>(c) Same price as competitor</li>
+<li>(d) Price skimming</li>
+</ul>
+<p>Q24. Jio&#x27;s free data offer is an example of:</p>
+<ul>
+<li>(a) Skimming Pricing</li>
+<li>(b) Penetration Pricing ✅</li>
+<li>(c) Psychological Pricing</li>
+<li>(d) Bundle Pricing</li>
+</ul>
+<p>Q25. Intensive Distribution means:</p>
+<ul>
+<li>(a) Selected outlets only</li>
+<li>(b) Maximum outlets possible ✅</li>
+<li>(c) Exclusive dealers</li>
+<li>(d) Online only</li>
+</ul>
+<p>Q26. Parle-G is available everywhere. This is:</p>
+<ul>
+<li>(a) Selective Distribution</li>
+<li>(b) Intensive Distribution ✅</li>
+<li>(c) Exclusive Distribution</li>
+<li>(d) Direct Distribution</li>
+</ul>
+<p>Q27. Which is NOT part of Promotion Mix?</p>
+<ul>
+<li>(a) Advertising</li>
+<li>(b) Sales Promotion</li>
+<li>(c) Procurement ✅</li>
+<li>(d) Public Relations</li>
+</ul>
+<p>Q28. &quot;Daag Acche Hain&quot; is an example of:</p>
+<ul>
+<li>(a) Sales Promotion</li>
+<li>(b) Advertising ✅</li>
+<li>(c) Personal Selling</li>
+<li>(d) Direct Marketing</li>
+</ul>
+<p>Q29. Amul Girl is an example of:</p>
+<ul>
+<li>(a) Sales Promotion</li>
+<li>(b) Advertising Mascot ✅</li>
+<li>(c) Personal Selling</li>
+<li>(d) Public Relations</li>
+</ul>
+<p>Q30. The 7Ps include additional:</p>
+<ul>
+<li>(a) Product, Price, Place</li>
+<li>(b) People, Process, Physical Evidence ✅</li>
+<li>(c) Packaging, Positioning, Publicity</li>
+<li>(d) Planning, Organizing, Controlling</li>
+</ul>
+<hr>
+<ol>
+<li>Case Studies &amp; Applications</li>
+</ol>
+<p>Q31. Amul follows which business model?</p>
+<ul>
+<li>(a) Private Limited</li>
+<li>(b) Cooperative ✅</li>
+<li>(c) Public Sector</li>
+<li>(d) MNC</li>
+</ul>
+<p>Q32. &quot;White Revolution&quot; is associated with:</p>
+<ul>
+<li>(a) Tata</li>
+<li>(b) Amul/Operation Flood ✅</li>
+<li>(c) ITC</li>
+<li>(d) HUL</li>
+</ul>
+<p>Q33. Jio disrupted the telecom market through:</p>
+<ul>
+<li>(a) Premium pricing</li>
+<li>(b) Free services + Penetration pricing ✅</li>
+<li>(c) Exclusive distribution</li>
+<li>(d) Traditional advertising</li>
+</ul>
+<p>Q34. Asian Paints&#x27; competitive advantage is:</p>
+<ul>
+<li>(a) Lowest price</li>
+<li>(b) Distribution network + Colour innovation ✅</li>
+<li>(c) Celebrity endorsements only</li>
+<li>(d) Online sales only</li>
+</ul>
+<p>Q35. ITC&#x27;s e-Choupal connects:</p>
+<ul>
+<li>(a) Urban consumers</li>
+<li>(b) Rural farmers ✅</li>
+<li>(c) International buyers</li>
+<li>(d) Government agencies</li>
+</ul>
+<p>Q36. Tata Tea&#x27;s &quot;Jaago Re&quot; campaign is:</p>
+<ul>
+<li>(a) Product advertising</li>
+<li>(b) Cause-Related Marketing ✅</li>
+<li>(c) Sales promotion</li>
+<li>(d) Direct marketing</li>
+</ul>
+<p>Q37. Flipkart&#x27;s &quot;Big Billion Days&quot; is:</p>
+<ul>
+<li>(a) Regular pricing</li>
+<li>(b) Sales Promotion ✅</li>
+<li>(c) Product launch</li>
+<li>(d) Public relations</li>
+</ul>
+<p>Q38. Zomato/Swiggy&#x27;s business model is:</p>
+<ul>
+<li>(a) Manufacturer</li>
+<li>(b) Aggregator/Platform ✅</li>
+<li>(c) Retailer</li>
+<li>(d) Wholesaler</li>
+</ul>
+<p>Q39. Which company uses Topical Advertising?</p>
+<ul>
+<li>(a) HUL</li>
+<li>(b) Amul ✅</li>
+<li>(c) ITC</li>
+<li>(d) Asian Paints</li>
+</ul>
+<p>Q40. &quot;Har Ghar Kuch Kehta Hai&quot; is the tagline of:</p>
+<ul>
+<li>(a) Asian Paints ✅</li>
+<li>(b) Berger Paints</li>
+<li>(c) Nerolac</li>
+<li>(d) Dulux</li>
+</ul>
+<hr>
+<ol>
+<li>Marketing Environment (Advanced)</li>
+</ol>
+<p>Q41. Inflation is a:</p>
+<ul>
+<li>(a) Political factor</li>
+<li>(b) Economic factor ✅</li>
+<li>(c) Social factor</li>
+<li>(d) Technological factor</li>
+</ul>
+<p>Q42. FSSAI regulations affect:</p>
+<ul>
+<li>(a) Only IT companies</li>
+<li>(b) Food companies ✅</li>
+<li>(c) Automobile companies</li>
+<li>(d) All companies equally</li>
+</ul>
+<p>Q43. Social Media is part of:</p>
+<ul>
+<li>(a) Micro Environment</li>
+<li>(b) Technological factor in Macro Environment ✅</li>
+<li>(c) Political Environment</li>
+<li>(d) Internal Environment</li>
+</ul>
+<p>Q44. A company&#x27;s suppliers are:</p>
+<ul>
+<li>(a) Macro Environment</li>
+<li>(b) Micro Environment ✅</li>
+<li>(c) Internal Environment</li>
+<li>(d) Global Environment</li>
+</ul>
+<p>Q45. COVID-19 pandemic is an example of:</p>
+<ul>
+<li>(a) Political factor</li>
+<li>(b) Economic factor</li>
+<li>(c) Environmental/Social factor ✅</li>
+<li>(d) Legal factor</li>
+</ul>
+<hr>
+<ol>
+<li>Marketing Evolution</li>
+</ol>
+<p>Q46. Marketing 2.0 is also called:</p>
+<ul>
+<li>(a) Product-centric</li>
+<li>(b) Consumer-centric ✅</li>
+<li>(c) Value-centric</li>
+<li>(d) Digital-centric</li>
+</ul>
+<p>Q47. Marketing 4.0 focuses on:</p>
+<ul>
+<li>(a) Product</li>
+<li>(b) Customer</li>
+<li>(c) Values</li>
+<li>(d) Digital + Online-Merge-Offline ✅</li>
+</ul>
+<p>Q48. The term &quot;OMO&quot; in Marketing 4.0 means:</p>
+<ul>
+<li>(a) Online Marketing Only</li>
+<li>(b) Online-Merge-Offline ✅</li>
+<li>(c) Offline Marketing Only</li>
+<li>(d) Open Market Operation</li>
+</ul>
+<p>Q49. Hyper-personalization is a feature of:</p>
+<ul>
+<li>(a) Marketing 3.0</li>
+<li>(b) Marketing 4.0</li>
+<li>(c) Marketing 5.0 ✅</li>
+<li>(d) Marketing 2.0</li>
+</ul>
+<p>Q50. Emotional AI is used in:</p>
+<ul>
+<li>(a) Marketing 1.0</li>
+<li>(b) Marketing 2.0</li>
+<li>(c) Marketing 3.0</li>
+<li>(d) Marketing 5.0 ✅</li>
+</ul>
+<hr>
+<ul>
+<li>Answer Key Summary</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>Q.No</th>
+<th>Answer</th>
+<th>Q.No</th>
+<th>Answer</th>
+<th>Q.No</th>
+<th>Answer</th>
+<th>Q.No</th>
+<th>Answer</th>
+<th>Q.No</th>
+<th>Answer</th>
+</tr>
+<tr>
+<td>1</td>
+<td>b</td>
+<td>11</td>
+<td>b</td>
+<td>21</td>
+<td>b</td>
+<td>31</td>
+<td>b</td>
+<td>41</td>
+<td>b</td>
+</tr>
+<tr>
+<td>2</td>
+<td>c</td>
+<td>12</td>
+<td>b</td>
+<td>22</td>
+<td>b</td>
+<td>32</td>
+<td>b</td>
+<td>42</td>
+<td>b</td>
+</tr>
+<tr>
+<td>3</td>
+<td>b</td>
+<td>13</td>
+<td>c</td>
+<td>23</td>
+<td>b</td>
+<td>33</td>
+<td>b</td>
+<td>43</td>
+<td>b</td>
+</tr>
+<tr>
+<td>4</td>
+<td>c</td>
+<td>14</td>
+<td>b</td>
+<td>24</td>
+<td>b</td>
+<td>34</td>
+<td>b</td>
+<td>44</td>
+<td>b</td>
+</tr>
+<tr>
+<td>5</td>
+<td>b</td>
+<td>15</td>
+<td>b</td>
+<td>25</td>
+<td>b</td>
+<td>35</td>
+<td>b</td>
+<td>45</td>
+<td>c</td>
+</tr>
+<tr>
+<td>6</td>
+<td>b</td>
+<td>16</td>
+<td>b</td>
+<td>26</td>
+<td>b</td>
+<td>36</td>
+<td>b</td>
+<td>46</td>
+<td>b</td>
+</tr>
+<tr>
+<td>7</td>
+<td>b</td>
+<td>17</td>
+<td>b</td>
+<td>27</td>
+<td>c</td>
+<td>37</td>
+<td>b</td>
+<td>47</td>
+<td>d</td>
+</tr>
+<tr>
+<td>8</td>
+<td>b</td>
+<td>18</td>
+<td>c</td>
+<td>28</td>
+<td>b</td>
+<td>38</td>
+<td>b</td>
+<td>48</td>
+<td>b</td>
+</tr>
+<tr>
+<td>9</td>
+<td>b</td>
+<td>19</td>
+<td>b</td>
+<td>29</td>
+<td>b</td>
+<td>39</td>
+<td>b</td>
+<td>49</td>
+<td>c</td>
+</tr>
+<tr>
+<td>10</td>
+<td>c</td>
+<td>20</td>
+<td>b</td>
+<td>30</td>
+<td>b</td>
+<td>40</td>
+<td>a</td>
+<td>50</td>
+<td>d</td>
+</tr>
+</table></div>
+<hr>
+<ul>
+<li>Short Answer Questions (2 Marks)</li>
+</ul>
+<ol>
+<li>Define Marketing.</li>
+</ol>
+<div class="definition-box">
+<p>Marketing is the process of identifying customer needs, creating products to satisfy those needs, pricing, distributing, and promoting them to achieve customer satisfaction and organizational goals. (Philip Kotler)</p>
+</div>
+<ol>
+<li>What is the difference between Marketing and Selling?</li>
+</ol>
+<div class="definition-box">
+<p>Marketing is customer-centric, starts before production, focuses on customer satisfaction, and is a continuous process. Selling is product-centric, starts after production, focuses on sales volume, and is a short-term activity.</p>
+</div>
+<ol>
+<li>What is Marketing Environment?</li>
+</ol>
+<div class="definition-box">
+<p>Marketing Environment refers to all internal and external factors that influence a company&#x27;s marketing decisions. It includes Micro Environment (suppliers, customers, competitors) and Macro Environment (PESTEL factors).</p>
+</div>
+<ol>
+<li>Define Demarketing.</li>
+</ol>
+<div class="definition-box">
+<p>Demarketing is a marketing strategy aimed at reducing demand for a product or service, typically used when demand exceeds supply, for health reasons, or environmental conservation.</p>
+</div>
+<ol>
+<li>What is Guerrilla Marketing?</li>
+</ol>
+<div class="definition-box">
+<p>Guerrilla Marketing is an unconventional, low-budget marketing strategy that uses creative and surprising tactics to create maximum impact and brand awareness.</p>
+</div>
+<ol>
+<li>What is Ambush Marketing?</li>
+</ol>
+<div class="definition-box">
+<p>Ambush Marketing is a strategy where a company associates itself with an event without being an official sponsor, thereby gaining publicity at a lower cost.</p>
+</div>
+<ol>
+<li>Define Value Chain.</li>
+</ol>
+<div class="definition-box">
+<p>Value Chain is a set of activities that a firm performs to deliver a valuable product or service to the market, including primary activities (inbound logistics, operations, outbound logistics, marketing &amp; sales, service) and support activities.</p>
+</div>
+<ol>
+<li>What are the 4Ps of Marketing Mix?</li>
+</ol>
+<div class="definition-box">
+<p>The 4Ps are: Product (what is sold), Price (how much is charged), Place (where it is sold), and Promotion (how it is communicated to customers).</p>
+</div>
+<ol>
+<li>What is Penetration Pricing?</li>
+</ol>
+<div class="definition-box">
+<p>Penetration Pricing is a strategy of setting a low initial price to attract customers and gain market share quickly, used by companies like Jio.</p>
+</div>
+<ol>
+<li>What is Cause-Related Marketing?</li>
+</ol>
+<div class="definition-box">
+<p>Cause-Related Marketing is a strategy where a company links its product or service to a social cause, creating mutual benefit for the business and society.</p>
+</div>
+<hr>
+<ul>
+<li>Long Answer Questions (5/10 Marks)</li>
+</ul>
+<ol>
+<li>Explain the Marketing Environment with examples.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.2 for detailed answer including Micro &amp; Macro Environment with PESTEL analysis)</p>
+</div>
+<ol>
+<li>Describe the evolution of Marketing from 1.0 to 5.0 with examples.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.3 for detailed answer with features, objectives, and examples of each stage)</p>
+</div>
+<ol>
+<li>Explain Michael Porter&#x27;s Value Chain Model with examples.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.5 for detailed answer with primary and support activities)</p>
+</div>
+<ol>
+<li>Discuss the 4Ps of Marketing Mix with Indian company examples.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.6 for detailed answer with Product, Price, Place, Promotion)</p>
+</div>
+<ol>
+<li>Analyze Amul&#x27;s marketing strategy as a case study.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.7.1 for detailed case study)</p>
+</div>
+<ol>
+<li>Explain Jio&#x27;s disruptive marketing strategy and its impact.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.7.3 for detailed case study)</p>
+</div>
+<ol>
+<li>Compare and contrast Modern Marketing Concepts (Demarketing, Remarketing, Guerrilla, Ambush, Cause-Related).</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.4 for detailed comparison)</p>
+</div>
+<ol>
+<li>Discuss the importance of Marketing Environment analysis for business decisions.</li>
+</ol>
+<div class="definition-box">
+<p>(Refer Section 1.2.4 for detailed answer)</p>
+</div>
+<hr>
+<ul>
+<li>Mind Map: Module 1 Summary</li>
+</ul>
+<p><code></code>`</p>
+<pre class="ascii-art">
+┌─────────────────────────────────────────────────────────────────┐
+│           MARKETING MANAGEMENT - MODULE 1                       │
+│                    (മാർക്കറ്റിംഗ് മാനേജ്മെന്റ്)                  │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐       │
+│  │ 1.1 INTRO   │    │ 1.2 ENVIR-  │    │ 1.3 DEVELOP-│       │
+│  │             │    │   ONMENT    │    │   MENTS     │       │
+│  │ • Concept   │    │ • Micro     │    │ • Mkt 1.0   │       │
+│  │ • Mkt vs    │    │ • Macro     │    │   to 5.0    │       │
+│  │   Selling   │    │ • PESTEL    │    │ • Tech      │       │
+│  │ • Functions │    │ • Impact    │    │   Impact    │       │
+│  │ • Importance│    │             │    │             │       │
+│  └─────────────┘    └─────────────┘    └─────────────┘       │
+│                                                                 │
+│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐       │
+│  │ 1.4 MODERN  │    │ 1.5 VALUE   │    │ 1.6 MKT MIX │       │
+│  │   CONCEPTS  │    │   CHAIN     │    │             │       │
+│  │             │    │             │    │ • 4Ps       │       │
+│  │ • Demarket  │    │ • Porter    │    │ • Product   │       │
+│  │ • Remarket  │    │ • Primary   │    │ • Price     │       │
+│  │ • Guerrilla │    │   (5)       │    │ • Place     │       │
+│  │ • Ambush    │    │ • Support   │    │ • Promotion │       │
+│  │ • Cause-Rel │    │   (4)       │    │ • Examples  │       │
+│  └─────────────┘    └─────────────┘    └─────────────┘       │
+│                                                                 │
+│  ┌─────────────────────────────────────────────────────────┐   │
+│  │ 1.7 CASE STUDIES                                        │   │
+│  │ • Amul, Tata, Jio, Asian Paints, ITC, Flipkart, Zomato  │   │
+│  └─────────────────────────────────────────────────────────┘   │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+</pre>
+<p><code></code>`</p>
+<hr>
+<ul>
+<li>Module 1 – Key Points to Remember</li>
+</ul>
+<div class="table-wrapper"><table>
+<tr>
+<th>#</th>
+<th>പ്രധാന പോയിന്റ്</th>
+</tr>
+<tr>
+<td>1</td>
+<td>Marketing = Customer need identification + Satisfaction</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Marketing ≠ Selling – Selling is part of Marketing</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Environment = Micro (Direct) + Macro (Indirect/PESTEL)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Evolution: Product → Customer → Values → Digital → Tech+Humanity</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Modern Concepts: Low budget/High impact strategies</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Value Chain = 5 Primary + 4 Support Activities (Porter)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4Ps = Product, Price, Place, Promotion</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Jio = Best example of Penetration Pricing + Disruption</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Amul = Cooperative model + Topical Advertising</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Sustainability = Future of Marketing (ITC, Tata)</td>
+</tr>
+</table></div>
+<hr>
+<div class="definition-box">
+<p>📌 പരീക്ഷാ നുറുങ്ങ്: ഓരോ Topic-ഉം Definition + Features + Examples + Diagram എന്ന ക്രമത്തിൽ പഠിക്കുക. കേസ് സ്റ്റഡികൾ Amul, Jio, Tata, ITC, Asian Paints എന്നിവയിൽ നിന്ന് തയ്യാറാക്കുക.</p>
+</div>
+<p>എല്ലാ വിദ്യാർത്ഥികൾക്കും പരീക്ഷയ്ക്ക് എല്ലാ വിജയങ്ങളും നേരുന്നു! 🎓✨</p>
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p>📚 MG University – Marketing Management Module 1</p>
+        <p>Made with ❤️ for students. <a href="https://www.instagram.com/albin___baby___?igsh=MTN4cXprb3A2dm8ybg==" target="_blank" rel="noopener noreferrer">Send Feedback on Instagram</a></p>
+    </footer>
+
+    <a href="https://www.instagram.com/albin___baby___?igsh=MTN4cXprb3A2dm8ybg==" target="_blank" rel="noopener noreferrer" class="fab-feedback" aria-label="Send feedback on Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>Feedback</span>
+    </a>
+
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+            document.getElementById('sidebarOverlay').classList.toggle('open');
+            document.body.style.overflow = document.getElementById('sidebar').classList.contains('open') ? 'hidden' : '';
+        }
+
+        const toc = document.getElementById('toc');
+        const headers = document.querySelectorAll('.section-title, .subsection-title');
+        headers.forEach(header => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + header.id;
+            a.textContent = header.textContent.substring(0, 45);
+            a.className = header.tagName === 'H2' ? 'toc-h2' : 'toc-h3';
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleSidebar();
+                document.getElementById(header.id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            li.appendChild(a);
+            toc.appendChild(li);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.toc-list a').forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.toc-list a[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, { root: null, rootMargin: '-80px 0px -60% 0px', threshold: 0 });
+
+        headers.forEach(header => observer.observe(header));
+
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            backToTop.classList.toggle('visible', window.scrollY > 400);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const sidebar = document.getElementById('sidebar');
+                if (sidebar.classList.contains('open')) toggleSidebar();
+            }
+        });
+    </script>
+</body>
+</html>
